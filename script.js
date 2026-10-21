@@ -208,39 +208,44 @@
     });
   }
 
-  // ---- ROI calculator on pricing page ----
-  var roi = document.querySelector('[data-roi]');
-  if (roi) {
-    var workersIn = roi.querySelector('[data-workers]');
-    var rateIn    = roi.querySelector('[data-rate]');
-    var hoursIn   = roi.querySelector('[data-hours]');
-    var workersOut = roi.querySelector('[data-out-workers]');
-    var rateOut    = roi.querySelector('[data-out-rate]');
-    var hoursOut   = roi.querySelector('[data-out-hours]');
-    var monthlyOut = roi.querySelector('[data-out-monthly]');
-    var annualOut  = roi.querySelector('[data-out-annual]');
-    var roiOut     = roi.querySelector('[data-out-roi]');
-    var planOut    = roi.querySelector('[data-out-plan]');
+  // ---- "Build your plan" estimator on pricing page ----
+  // Prices live in the HTML (data-flat / data-per / data-min on each module
+  // checkbox) so the markup is the single source of truth. Base = $599 flat for
+  // the first 8 active workers, then +$45/worker. Priority Support is crew-tiered.
+  var est = document.querySelector('[data-estimator]');
+  if (est) {
+    var estWorkers = est.querySelector('[data-est-workers]');
+    var estWorkersOut = est.querySelector('[data-est-workers-out]');
+    var estMods = est.querySelectorAll('[data-mod]');
+    var estBaseOut = est.querySelector('[data-est-base]');
+    var estMonthlyOut = est.querySelector('[data-est-monthly]');
+    var estAnnualOut = est.querySelector('[data-est-annual]');
 
-    function fmt(n) { return '$' + Math.round(n).toLocaleString('en-AU'); }
-    function recalc() {
-      var w = +workersIn.value;
-      var r = +rateIn.value;
-      var h = +hoursIn.value;
-      workersOut.textContent = w;
-      rateOut.textContent = '$' + r + '/hr';
-      hoursOut.textContent = h + 'h';
-      var monthly = h * r;
-      var planCost = w <= 5 ? 599 : w <= 15 ? 999 : 1999; // Enterprise estimate
-      var planLabel = w <= 5 ? 'Starter $599/mo' : w <= 15 ? 'Professional $999/mo' : 'Enterprise (est. $1,999/mo)';
-      var net = monthly - planCost;
-      var ratio = monthly / planCost;
-      monthlyOut.textContent = fmt(monthly);
-      annualOut.textContent  = fmt(monthly * 12);
-      roiOut.textContent = ratio.toFixed(1) + '×';
-      planOut.textContent = planLabel + ' · saves ' + fmt(net) + '/mo';
+    function money(n) { return '$' + Math.round(n).toLocaleString('en-AU'); }
+    function estimate() {
+      var w = +estWorkers.value;
+      estWorkersOut.textContent = w;
+      var base = w <= 8 ? 599 : 599 + (w - 8) * 45;
+      var total = base;
+      estMods.forEach(function (m) {
+        if (!m.checked) return;
+        if (m.getAttribute('data-mod') === 'support') {
+          total += w <= 5 ? 149 : w <= 15 ? 249 : 399;
+          return;
+        }
+        var flat = +(m.getAttribute('data-flat') || 0);
+        var per  = +(m.getAttribute('data-per') || 0);
+        var min  = +(m.getAttribute('data-min') || 0);
+        var cost = flat + per * w;
+        if (min && cost < min) cost = min;
+        total += cost;
+      });
+      if (estBaseOut) estBaseOut.textContent = money(base);
+      estMonthlyOut.textContent = money(total);
+      estAnnualOut.textContent = money(total * 12 * 0.85) + '/yr';
     }
-    [workersIn, rateIn, hoursIn].forEach(function (el) { el && el.addEventListener('input', recalc); });
-    recalc();
+    estWorkers.addEventListener('input', estimate);
+    estMods.forEach(function (m) { m.addEventListener('change', estimate); });
+    estimate();
   }
 })();
