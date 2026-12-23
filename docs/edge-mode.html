@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Edge Mode — ParallaxOS Docs</title>
-<meta name="description" content="Edge Mode architecture in ParallaxOS — offline-first writes to WatermelonDB, SHA-256 local sealing, optimistic sync, conflict resolution, and the brutalist orange offline banner.">
+<meta name="description" content="Edge Mode in ParallaxOS: what keeps working without signal, what is saved on the device, how it syncs when signal returns, and the brutalist orange offline banner.">
 <meta name="theme-color" content="#0B1929">
 <link rel="canonical" href="https://www.parallaxos.com.au/docs/edge-mode.html">
 <meta property="og:title" content="Edge Mode — ParallaxOS Docs">
-<meta property="og:description" content="Edge Mode architecture in ParallaxOS — offline-first writes to WatermelonDB, SHA-256 local sealing, optimistic sync, conflict resolution, and the brutalist orange offline banner.">
+<meta property="og:description" content="Edge Mode in ParallaxOS: what keeps working without signal, what is saved on the device, how it syncs when signal returns, and the brutalist orange offline banner.">
 <meta property="og:url" content="https://www.parallaxos.com.au/docs/edge-mode.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.parallaxos.com.au/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Edge Mode — ParallaxOS Docs">
-<meta name="twitter:description" content="Edge Mode architecture in ParallaxOS — offline-first writes to WatermelonDB, SHA-256 local sealing, optimistic sync, conflict resolution, and the brutalist orange offline banner.">
+<meta name="twitter:description" content="Edge Mode in ParallaxOS: what keeps working without signal, what is saved on the device, how it syncs when signal returns, and the brutalist orange offline banner.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1929'/%3E%3Cg stroke='%23FF6B00' stroke-width='2' fill='none' stroke-linejoin='round'%3E%3Cpath d='M32 12 L46 20 L46 36 L32 52 L18 36 L18 20 Z'/%3E%3Cpath d='M32 12 L32 52 M18 20 L46 36 M18 36 L46 20' stroke='%23FFFFFF' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='12' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='46' cy='20' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='46' cy='36' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='52' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='36' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='20' r='2' fill='%23FF6B00'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 </head>
 <body>
 
-<div class="edge-banner" role="status" aria-live="polite">Edge Mode active: data sealed locally</div>
+<div class="edge-banner" role="status" aria-live="polite">You are offline</div>
 
 <header class="site-header">
   <div class="container nav">
@@ -61,7 +61,7 @@
       <ul>
         <li><a href="ai-agents.html">AI agents</a></li>
         <li><a href="edge-mode.html" class="active">Edge Mode</a></li>
-        <li><a href="avetta.html">Avetta integration</a></li>
+        <li><a href="avetta.html">Avetta reporting</a></li>
       </ul>
       <h4>Legal &amp; trust</h4>
       <ul>
@@ -75,85 +75,78 @@
     <article class="docs-content">
       <span class="overline">Platform concept · Offline architecture</span>
       <h1>Edge Mode.</h1>
-      <p class="lede">Rail corridors are not WiFi cafés. Tunnels, cuttings, and remote stretches drop signal constantly. Edge Mode is ParallaxOS's offline-first architecture — every operation that matters in the field continues to work when the network is unavailable.</p>
+      <p class="lede">Rail corridors are not WiFi cafés. Tunnels, cuttings, and remote stretches drop signal constantly. Edge Mode is ParallaxOS's offline-first architecture — the main field tasks keep working when the network is unavailable.</p>
 
       <div class="callout brand">
-        <b>Brutalist by design.</b> When connectivity drops, a full-width Safety Orange banner activates at the top of every screen: <strong>EDGE MODE ACTIVE: DATA SEALED LOCALLY.</strong> This is not a subtle icon. The user has the right to know loudly that they are operating offline.
+        <b>Brutalist by design.</b> When connectivity drops, a full-width Safety Orange banner appears at the top of the app. This is not a subtle icon. The user has the right to know loudly that they are operating offline.
       </div>
 
       <h2>The architecture</h2>
-      <p>Offline-first with optimistic sync. The mobile and tablet apps run on WatermelonDB (a SQLite-backed reactive database for React Native). Every data write is local-first and always succeeds.</p>
+      <p>ParallaxOS is an installable web app. Open the app and load your shift while you have signal. After that, the entries listed below can be captured without signal. They wait in a queue on the device and sync later.</p>
 
       <ol>
-        <li>All data writes go to local WatermelonDB first (always succeeds, no network round-trip).</li>
-        <li>The sync engine pushes changes to the Supabase backend whenever connectivity is available.</li>
-        <li>Conflict resolution: last-write-wins, with full audit-trail preservation (no silent overwrites — both versions are retained in the audit log).</li>
-        <li>Every offline write is cryptographically sealed locally with SHA-256 to prevent tampering.</li>
+        <li>Field entries made without signal are saved to the queue on the device.</li>
+        <li>The queue sends them to the server when connectivity returns, and tries again if a send fails.</li>
+        <li>An entry that still can't sync stays in the queue, where you can retry or discard it.</li>
         <li>The Edge Mode banner activates automatically when the network is unavailable.</li>
       </ol>
 
       <h2>What works offline</h2>
       <ul>
-        <li>View all worker data, rosters, compliance records (synced before going offline)</li>
-        <li>Complete pre-start checklists (sealed locally, synced on reconnect)</li>
+        <li>Keep using the shift you loaded before you lost signal</li>
+        <li>Complete pre-start checklists and Take 5s (stored locally, synced on reconnect)</li>
         <li>Clock on / off with GPS stamp (stored locally with timestamp, synced on reconnect)</li>
-        <li>Capture photos and evidence (stored locally, synced on reconnect)</li>
-        <li>Complete D&amp;A testing forms (sealed locally, chain-of-custody preserved)</li>
-        <li>View cached documents (pre-synced per job — SWMS, network rules, induction packs)</li>
-        <li>Pre-Start AI agent — Phi-3 Mini on-device model handles basic queries</li>
+        <li>Add photos to pre-starts and other forms (stored locally, synced on reconnect)</li>
+        <li>Report hazards, near misses, incidents and defects (stored locally, synced on reconnect)</li>
+        <li>Check in as a lone worker (stored locally, synced on reconnect)</li>
       </ul>
+
+      <div class="callout warn">
+        <b>Working alone without signal.</b> Nobody can see your check-in until your phone has signal again. The SOS button needs signal to work. If you may lose signal, agree on another way to call for help before you start, such as a radio or a satellite phone.
+      </div>
 
       <h2>What requires connectivity</h2>
       <ul>
+        <li>Send an SOS</li>
+        <li>Let anyone see a lone-worker check-in</li>
+        <li>Open the app and load your shift</li>
+        <li>Record a D&amp;A test</li>
+        <li>Add photos to an incident report</li>
+        <li>Submit or approve a timesheet</li>
         <li>Sync data to the server (handled in background when signal returns)</li>
         <li>Send messages to other users</li>
-        <li>Export Avetta report</li>
-        <li>RIW real-time verification</li>
-        <li>Full Claude API queries (the Pre-Start agent's on-device fallback covers basic cases)</li>
+        <li>Open document files, such as a SWMS or a network rule</li>
+        <li>Assign workers to shifts</li>
+        <li>See your counts for Avetta</li>
+        <li>ParallaxOS AI, including the Pre-Start agent</li>
       </ul>
 
-      <h2>The cryptographic seal</h2>
-      <p>Every record captured offline — pre-start, timesheet, D&amp;A test, incident, photo — is hashed with SHA-256 at the moment of capture, locally. The hash includes:</p>
+      <h2>After an entry syncs</h2>
+      <p>Once an entry reaches the server, changes to key records are written to an append-only, SHA-256 hash-chained <a href="security.html">audit log</a>, so a later change to a log entry can be detected.</p>
 
-      <pre class="code-block"><span class="c">// SHA-256 input for an offline pre-start submission</span>
-{
-  <span class="k">"worker_id"</span>: <span class="s">"WK-00471"</span>,
-  <span class="k">"shift_id"</span>: <span class="s">"SH-2026-02-14-J001-001"</span>,
-  <span class="k">"timestamp_iso"</span>: <span class="s">"2026-02-14T21:43:18+11:00"</span>,
-  <span class="k">"gps"</span>: { <span class="k">"lat"</span>: <span class="n">-32.2569</span>, <span class="k">"lng"</span>: <span class="n">150.8893</span>, <span class="k">"acc"</span>: <span class="n">4.5</span> },
-  <span class="k">"answers"</span>: [ ...<span class="c">/* checklist answers */</span> ],
-  <span class="k">"device_id"</span>: <span class="s">"ios-9F2A...8C71"</span>,
-  <span class="k">"app_version"</span>: <span class="s">"1.4.2"</span>
-}</pre>
+      <h2>Sync conflicts</h2>
+      <p>Most field entries, such as a pre-start or a clock-on, are new records. They are added when they sync and do not overwrite anything. If two people edit the same existing record, the last edit to sync is usually the one that is kept. Where the app detects a conflict, it asks you which version to keep.</p>
 
-      <p>The resulting hash and the device's local secret-keyed signature are stored alongside the record. On sync, the server verifies the signature against the device's registered public key. Tampered records are rejected and flagged in the audit log.</p>
-
-      <h2>Sync conflict resolution</h2>
-      <p>When two devices update the same record while offline (e.g. two supervisors approve a timesheet), conflict resolution is last-write-wins by server-received timestamp. Both versions are preserved in the audit log so an ONRSR auditor or HSEQ manager can see exactly what happened.</p>
-
-      <p>Compliance gates run on the server-side at sync time as well as on-device — if a record sealed offline would breach a rule when synced, the record is accepted (the field action already happened) but a flag is raised for supervisor review.</p>
+      <p>The compliance gate runs on the server, so shifts can only be assigned while connected.</p>
 
       <h2>The banner</h2>
       <p>The Edge Mode banner is a deliberate brutalist design choice. It is:</p>
       <ul>
         <li>Full-width, top of screen, above all other UI</li>
-        <li>Safety Orange (#FF6B00) on white text, all caps, monospace font</li>
+        <li>Safety Orange (#FF6B00), all caps</li>
         <li>Always visible while offline — cannot be dismissed</li>
-        <li>Replaced with a green "Synced" toast for 3 seconds when connectivity returns and queue drains</li>
+        <li>Linked to the queue, so you can see what is still waiting to sync</li>
       </ul>
 
-      <p>This is intentional: a worker recording a D&amp;A test on a paper form in 2024 knew the test was on paper. A worker recording the same test in an app should know with equal certainty that the data is locally sealed and not yet synced.</p>
-
-      <h2>Engineering test — tunnel scenarios</h2>
-      <p>During engineering test, a simulated worker completed a pre-start, clocked on, performed an 8-hour shift, recorded an incident, and clocked off — all while in a 3km cutting with no LTE signal. Six minutes after exiting the cutting, the device synced 19 records to the backend. Server-side validation accepted all 19; the SHA-256 signatures matched the device key. Total data lost: zero.</p>
+      <p>This is intentional: a worker filling in a pre-start on a paper form in 2024 knew it was on paper. A worker filling in the same pre-start in an app should know with equal certainty that the data is saved on the device and not yet synced.</p>
 
       <div class="callout">
-        Edge Mode is not a feature flag — it is the default architecture. The platform behaves the same way whether you are in HQ or two kilometres into a tunnel.
+        Edge Mode is not a feature flag. It is built in, and turns on by itself when the connection drops.
       </div>
 
       <div class="next-prev">
         <a href="ai-agents.html"><small>← Previous</small><b>AI agents</b></a>
-        <a href="avetta.html" class="next"><small>Next →</small><b>Avetta integration</b></a>
+        <a href="avetta.html" class="next"><small>Next →</small><b>Avetta reporting</b></a>
       </div>
     </article>
 
@@ -168,7 +161,7 @@
         <p>The sovereign compliance operating system for Australian rail subcontractors. Built by Parallax Industries Pty Ltd in the Hunter Valley.</p>
         <div class="acn">Parallax Industries Pty Ltd · ACN 695 665 635</div>
       </div>
-      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta integration</a></li></ul></div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta reporting</a></li></ul></div>
       <div class="footer-col"><h4>Documentation</h4><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="portals.html">Three portals</a></li><li><a href="ai-agents.html">AI agents</a></li></ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About Parallax</a></li><li><a href="../about.html#mission">Mission</a></li><li><a href="../about.html#team">Team</a></li><li><a href="../contact.html#demo">Book a demo</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
       <div class="footer-col"><h4>Networks</h4><ul><li>ARTC · Aurizon · TfNSW</li><li>Sydney Metro · QR · V/Line</li><li>MTM · MTS · PTA</li><li>Adelaide Metro · Arc Infrastructure</li><li>BHP rail</li></ul></div>

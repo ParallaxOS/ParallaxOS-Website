@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>System status — ParallaxOS</title>
-<meta name="description" content="ParallaxOS live system status — web app, mobile, integrations (Avetta, RIW, Xero, MYOB, Claude API).">
+<meta name="description" content="ParallaxOS service targets, support by plan, and which integrations are available.">
 <meta name="theme-color" content="#0B1929">
 <link rel="canonical" href="https://www.parallaxos.com.au/docs/status.html">
 <meta property="og:title" content="System status — ParallaxOS">
-<meta property="og:description" content="ParallaxOS live system status — web app, mobile, integrations (Avetta, RIW, Xero, MYOB, Claude API).">
+<meta property="og:description" content="ParallaxOS service targets, support by plan, and which integrations are available.">
 <meta property="og:url" content="https://www.parallaxos.com.au/docs/status.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.parallaxos.com.au/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="System status — ParallaxOS">
-<meta name="twitter:description" content="ParallaxOS live system status — web app, mobile, integrations (Avetta, RIW, Xero, MYOB, Claude API).">
+<meta name="twitter:description" content="ParallaxOS service targets, support by plan, and which integrations are available.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1929'/%3E%3Cg stroke='%23FF6B00' stroke-width='2' fill='none' stroke-linejoin='round'%3E%3Cpath d='M32 12 L46 20 L46 36 L32 52 L18 36 L18 20 Z'/%3E%3Cpath d='M32 12 L32 52 M18 20 L46 36 M18 36 L46 20' stroke='%23FFFFFF' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='12' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='46' cy='20' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='46' cy='36' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='52' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='36' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='20' r='2' fill='%23FF6B00'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 </head>
 <body>
 
-<div class="edge-banner" role="status" aria-live="polite">Edge Mode active: data sealed locally</div>
+<div class="edge-banner" role="status" aria-live="polite">You are offline</div>
 
 <header class="site-header">
   <div class="container nav">
@@ -61,7 +61,7 @@
       <ul>
         <li><a href="ai-agents.html">AI agents</a></li>
         <li><a href="edge-mode.html">Edge Mode</a></li>
-        <li><a href="avetta.html">Avetta integration</a></li>
+        <li><a href="avetta.html">Avetta reporting</a></li>
       </ul>
       <h4>Legal &amp; trust</h4>
       <ul>
@@ -78,7 +78,7 @@
 
       <div class="callout" style="display:flex; gap:14px; align-items:center; border-color: var(--status-warning); background: rgba(245, 158, 11, 0.08);">
         <span class="badge warning" style="font-size: 12px;">Pilot · pre-GA</span>
-        <span style="color: var(--text-secondary); font-size: 14px;">ParallaxOS is in pilot ahead of general availability.</span>
+        <span style="color: var(--text-secondary); font-size: 14px;">ParallaxOS is in development and preparing for its first pilot.</span>
       </div>
 
       <p class="lede">This page sets out the service-level targets we commit to and the integration roadmap. The figures below are <strong>targets and commitments — not live production telemetry</strong>; a real-time status feed with incident history goes live at general availability. To report an issue or subscribe to notifications, see the bottom of the page.</p>
@@ -98,23 +98,23 @@
       <table class="api-table">
         <thead><tr><th>Integration</th><th>Status</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td>Avetta Compliance Report</td><td><span class="badge info">Pilot</span></td><td>3-second compile + submission-ready export</td></tr>
-          <tr><td>RIW Direct Upload</td><td><span class="badge warning">Planned</span></td><td>Pending the Pegasus partner API agreement</td></tr>
-          <tr><td>Xero / MYOB</td><td><span class="badge info">Pilot</span></td><td>Invoice export</td></tr>
-          <tr><td>Bureau of Meteorology</td><td><span class="badge cleared">Live</span></td><td>Weather for shift locations</td></tr>
-          <tr><td>Uber Business (Fatigue Agent dispatch)</td><td><span class="badge info">Pilot</span></td><td>Pilot deployments only</td></tr>
+          <tr><td>Avetta Compliance Report</td><td><span class="badge warning">Not available yet</span></td><td>D&amp;A and incident counts are shown in the app. There is no finished report to export</td></tr>
+          <tr><td>RIW Direct Upload</td><td><span class="badge warning">Planned</span></td><td>Pending a partner API agreement with the RIW operator</td></tr>
+          <tr><td>Xero</td><td><span class="badge info">Pilot</span></td><td>Invoice export</td></tr>
+          <tr><td>Open-Meteo</td><td><span class="badge cleared">Live</span></td><td>Weather where the worker's phone is</td></tr>
         </tbody>
       </table>
 
-      <h2>Service-level targets by tier</h2>
+      <h2>Service-level targets by plan</h2>
       <table class="api-table">
-        <thead><tr><th>Tier</th><th>Monthly uptime target</th><th>Support response</th></tr></thead>
+        <thead><tr><th>Plan</th><th>Monthly uptime target</th><th>Support</th></tr></thead>
         <tbody>
-          <tr><td>Starter</td><td>99.5%</td><td>1 business day</td></tr>
-          <tr><td>Professional</td><td>99.5%</td><td>4 hours (priority)</td></tr>
-          <tr><td>Enterprise</td><td>99.9%</td><td>4 hours (priority) · 1 hour for severity-1</td></tr>
+          <tr><td>Crew Free</td><td>99.5%</td><td>Email</td></tr>
+          <tr><td>Compliance Platform</td><td>99.5%</td><td>Email</td></tr>
+          <tr><td>Enterprise</td><td>99.9%</td><td>Email</td></tr>
         </tbody>
       </table>
+      <p>Priority Support is a paid add-on.</p>
 
       <h2>Report an issue / subscribe</h2>
       <p>To report a problem, or to get incident and maintenance notifications, email <a href="mailto:status@parallaxos.com.au?subject=ParallaxOS%20status">status@parallaxos.com.au</a>. A real-time status feed and incident history go live at general availability.</p>
@@ -136,7 +136,7 @@
         <p>The sovereign compliance operating system for Australian rail subcontractors. Built by Parallax Industries Pty Ltd in the Hunter Valley.</p>
         <div class="acn">Parallax Industries Pty Ltd · ACN 695 665 635</div>
       </div>
-      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta integration</a></li></ul></div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta reporting</a></li></ul></div>
       <div class="footer-col"><h4>Documentation</h4><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="portals.html">Three portals</a></li><li><a href="ai-agents.html">AI agents</a></li></ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About Parallax</a></li><li><a href="../about.html#mission">Mission</a></li><li><a href="../about.html#team">Team</a></li><li><a href="../contact.html#demo">Book a demo</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
       <div class="footer-col"><h4>Networks</h4><ul><li>ARTC · Aurizon · TfNSW</li><li>Sydney Metro · QR · V/Line</li><li>MTM · MTS · PTA</li><li>Adelaide Metro · Arc Infrastructure</li><li>BHP rail</li></ul></div>

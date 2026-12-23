@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ParallaxOS — The Sovereign Compliance OS for Australian Rail</title>
-<meta name="description" content="ParallaxOS replaces 2–5 days of manual compliance admin every month. GPS-verified timesheets, FAID fatigue scoring, Avetta Compliance Reports in seconds, RIW-aware medicals, and 9 specialist AI agents — built for Australian rail subcontractors.">
+<meta name="description" content="ParallaxOS replaces 2–5 days of manual compliance admin every month. GPS-verified timesheets, fatigue hours checks, RIW-aware medicals, D&A and incident counts for your Avetta reporting, and 9 AI agents — built for Australian rail subcontractors.">
 <meta name="theme-color" content="#0B1929">
 <link rel="canonical" href="https://www.parallaxos.com.au/">
 <meta property="og:title" content="ParallaxOS — The Sovereign Compliance OS for Australian Rail">
-<meta property="og:description" content="Replace 2–5 days of monthly compliance admin. Avetta Compliance Reports in seconds. Built for ARTC, Aurizon, TfNSW, Sydney Metro, QR, V/Line, MTM, MTS, PTA, Adelaide Metro, Arc Infrastructure and BHP rail.">
+<meta property="og:description" content="Replace 2–5 days of monthly compliance admin. GPS-verified timesheets, RIW and fatigue checks before the shift, and D&A and incident counts for your Avetta reporting. For Australian rail subcontractors.">
 <meta property="og:url" content="https://www.parallaxos.com.au/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.parallaxos.com.au/og-image.png">
@@ -22,7 +22,7 @@
 </head>
 <body>
 
-<div class="edge-banner" role="status" aria-live="polite">Edge Mode active: data sealed locally</div>
+<div class="edge-banner" role="status" aria-live="polite">You are offline</div>
 
 <header class="site-header">
   <div class="container nav">
@@ -65,7 +65,7 @@
       </video>
       <span class="eyebrow"><span class="dot"></span> Pilot-ready for AusRail 2026</span>
       <h1 class="display-xl">The sovereign compliance OS<br><span class="gradient-text">built for Australian rail.</span></h1>
-      <p class="lede">Replace two to five days of manual compliance admin every month. GPS-verified timesheets, FAID fatigue scoring, RIW-aware medicals, ESG reporting, and Avetta Compliance Reports generated in seconds — all in one platform purpose-built for rail subcontractors.</p>
+      <p class="lede">Replace two to five days of manual compliance admin every month. GPS-verified timesheets, fatigue hours checks, RIW-aware medicals, monthly emissions records, and D&amp;A and incident counts for your Avetta reporting — all in one platform purpose-built for rail subcontractors.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="contact.html#demo">Book a 30-minute demo</a>
         <a class="btn btn-ghost" href="https://app.parallaxos.com.au/" rel="noopener">Log in</a>
@@ -73,8 +73,7 @@
       <div class="hero-trust">
         <span>Pilot-ready</span>
         <span>ONRSR-defensible</span>
-        <span>AASB S2 ready</span>
-        <span>Avetta-integrated</span>
+        <span>Connects to Xero</span>
       </div>
     </div>
 
@@ -99,52 +98,51 @@
             <div class="dash-side-item">📁 Document Hub</div>
             <div class="dash-side-section">Field</div>
             <div class="dash-side-item">⚙ Asset Management</div>
-            <div class="dash-side-item">⚲ Live GPS</div>
+            <div class="dash-side-item">⚲ Corridor Map</div>
             <div class="dash-side-section">AI &amp; ESG</div>
             <div class="dash-side-item">✦ ParallaxOS AI</div>
             <div class="dash-side-item">🌿 Sustainability</div>
-            <div class="dash-side-item">📊 Reports</div>
           </aside>
 
           <div class="dash-main">
             <div class="dash-greeting">
               <div>
-                <h3>Good morning, Michael.</h3>
-                <p>2 unassigned shifts tonight · Steve Martin's medical expires in 26 days · INV-2026-001 is 11 days overdue.</p>
+                <h3>Home Dashboard</h3>
+                <p>Example data. 2 unassigned shifts, 1 blocked worker, 5 credentials about to expire.</p>
               </div>
-              <span class="badge cleared">All systems green</span>
+              <span class="badge warning">Attention</span>
             </div>
 
             <div class="dash-ai-bar">
               <span class="ai-pip">AI</span>
-              <span class="placeholder">Compile my Avetta stats for February…</span>
-              <kbd>⌘K</kbd>
+              <span class="placeholder">Which medicals expire in the next 30 days?</span>
+              <kbd>Ask</kbd>
             </div>
 
-            <div class="kpi"><div class="label">Shifts today</div><div class="val">12</div><div class="delta">+3 vs last Tue</div></div>
-            <div class="kpi warn"><div class="label">Unassigned</div><div class="val">2</div><div class="delta" style="color:var(--text-tertiary)">2 require RIW Cat 1</div></div>
-            <div class="kpi alert"><div class="label">Blocked workers</div><div class="val">1</div><div class="delta" style="color:var(--text-tertiary)">FAID exceeded</div></div>
+            <div class="kpi"><div class="label">Shifts today</div><div class="val">12</div><div class="delta">Live</div></div>
+            <div class="kpi warn"><div class="label">Unassigned</div><div class="val">2</div><div class="delta" style="color:var(--text-tertiary)">Attention</div></div>
+            <div class="kpi alert"><div class="label">Blocked workers</div><div class="val">1</div><div class="delta" style="color:var(--text-tertiary)">Fatigue hours exceeded</div></div>
             <div class="kpi"><div class="label">Expiring (30d)</div><div class="val">5</div><div class="delta" style="color:var(--text-tertiary)">3 medicals · 2 cards</div></div>
 
             <div class="sov-card">
-              <div class="head"><span class="title">Avetta Compliance Report</span><span class="badge cleared">Ready</span></div>
-              <div class="body">Verified hours, TRIFR, LTIFR, D&amp;A records and insurance status — compiled from your register and assembled in seconds.</div>
-              <div class="cta">Export Avetta report</div>
+              <div class="head"><span class="title">Reminders</span><span class="badge warning">Attention</span></div>
+              <div class="body">2 shifts have no worker yet.</div>
+              <div class="cta">Open scheduler</div>
             </div>
             <div class="sov-card">
-              <div class="head"><span class="title">Worker compliance — Steve Martin</span><span class="badge warning">Action 26d</span></div>
-              <div class="body">Cat 1 Medical expires 10 Mar 2026. Three RIW-Direct AHPs available within 80&nbsp;km of Maitland.</div>
-              <div class="cta">Open Medical Booking</div>
+              <div class="head"><span class="title">Predictive Insights</span><span class="badge warning">Next 30 days</span></div>
+              <div class="body">3 medicals and 2 RIW cards are about to expire.</div>
+              <div class="cta">Review compliance</div>
             </div>
             <div class="sov-card">
-              <div class="head"><span class="title">SWMS returns — J003 Hunter Valley</span><span class="badge warning">5 outstanding</span></div>
-              <div class="body">Five SWMS returns are outstanding for J003. Workers need to acknowledge before tonight's 22:00 access.</div>
-              <div class="cta">Send chase via SMS</div>
+              <div class="head"><span class="title">Timesheet approvals</span><span class="badge info">Live</span></div>
+              <div class="body">Awaiting review, approved and returned.</div>
+              <div class="cta">Open timesheets</div>
             </div>
             <div class="sov-card">
-              <div class="head"><span class="title">Near-miss · Muswellbrook ballast slip</span><span class="badge info">Reviewed</span></div>
-              <div class="body">Logged 18:42 by supervisor Ben O'Connor with photo and GPS. Toolbox talk added to next pre-start.</div>
-              <div class="cta">View incident record</div>
+              <div class="head"><span class="title">Shortcuts</span></div>
+              <div class="body">Scheduler, Compliance, Documents, Medical, Recertification and D&amp;A testing.</div>
+              <div class="cta">Open a page</div>
             </div>
           </div>
         </div>
@@ -155,7 +153,7 @@
   <!-- NETWORKS -->
   <section class="section tight" aria-label="Supported rail networks">
     <div class="container">
-      <p class="overline" style="text-align:center; margin-bottom:8px;">Built with network-specific compliance rules for</p>
+      <p class="overline" style="text-align:center; margin-bottom:8px;">For crews working across Australian rail networks</p>
     </div>
     <div class="logo-marquee" aria-label="Supported rail networks and operators">
       <div class="logo-marquee-track">
@@ -201,43 +199,43 @@
       <div class="feature-grid">
         <article class="feature-card reveal">
           <div class="feature-icon">⚡</div>
-          <h3>Avetta Compliance Report in seconds</h3>
-          <p>Verified hours, TRIFR, LTIFR, incident summary, D&amp;A records, and insurance status — assembled into a submission-ready report in one click. No spreadsheets, no re-entry.</p>
+          <h3>Counts for your Avetta reporting</h3>
+          <p>ParallaxOS counts D&amp;A tests, incidents, near misses and hazards over the last 12 months from your own records, and shows which workers are current on RIW and medicals. You enter the figures in Avetta yourself.</p>
         </article>
         <article class="feature-card cleared reveal">
           <div class="feature-icon">⌖</div>
-          <h3>GPS-verified, cryptographically sealed timesheets</h3>
-          <p>Every timesheet is GPS-stamped at clock-on and clock-off, then SHA-256 sealed at submission. Tamper-evident and ONRSR-defensible.</p>
+          <h3>GPS-verified timesheets, tamper-evident audit log</h3>
+          <p>Clock-on and clock-off are GPS-stamped where the worker allows location. The supervisor's decision is logged. Changes to key records, such as D&amp;A tests and pre-starts, go into an append-only, SHA-256 hash-chained audit log, so a later change to an entry can be detected.</p>
         </article>
         <article class="feature-card warning reveal">
           <div class="feature-icon">⚠</div>
-          <h3>FAID fatigue scoring, before the shift</h3>
-          <p>Workers are blocked from rostering when FAID limits, RIW cards, or medical clearances lapse. The conflict is caught at assignment — not at the gate.</p>
+          <h3>Fatigue checks, before the shift</h3>
+          <p>Workers are blocked from rostering when a shift would take them over your fatigue hours limits, or when their RIW card or medical clearance has lapsed. The conflict is caught at assignment — not at the gate.</p>
         </article>
         <article class="feature-card ai reveal">
           <div class="feature-icon">✦</div>
-          <h3>Nine specialist AI agents</h3>
-          <p>Auto, Compliance, Documents, ESG, Awards, Fatigue, Training, Medical, and Pre-Start agents — each an expert in one part of your business. Ask in plain English, get cited answers.</p>
+          <h3>Nine AI agents</h3>
+          <p>Auto is a general assistant. The other eight are specialists: Compliance, Documents, ESG, Awards, Fatigue, Training, Medical and Pre-Start. Ask in plain English. They can look up worker, credential and shift records, and read files you attach.</p>
         </article>
         <article class="feature-card info reveal">
           <div class="feature-icon">RIW</div>
-          <h3>RIW Cat 1 / 2 / 3 medicals, GPS-sorted</h3>
-          <p>Network-aware medical booking. Cat 1 ECG and pathology reminders 48 hours prior, every Authorised Health Professional GPS-sorted by distance with live RIW Direct Upload status.</p>
+          <h3>RIW Cat 1 / 2 / 3 medicals</h3>
+          <p>Record a medical booking and see what each category needs, such as the ECG and blood test 48 hours before a Cat 1 medical. Then record the clearance and its expiry date. You arrange the appointment with the clinic yourself.</p>
         </article>
         <article class="feature-card asset reveal">
           <div class="feature-icon">⊕</div>
-          <h3>EBA-aware invoicing → Xero or MYOB</h3>
-          <p>Approved timesheets flow into invoices with night-shift penalties (125% / 150%), overtime (150% / 200%), travel and meal allowances all applied automatically. One tap to sync.</p>
+          <h3>Approved timesheets → Xero invoices</h3>
+          <p>Approved timesheets become an invoice at each worker's charge-out rate, ready to send to Xero.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon">⛁</div>
           <h3>Edge Mode for rail corridors</h3>
-          <p>The platform stays fully functional offline — pre-starts, clock on/off, D&amp;A tests, and incidents are sealed locally and auto-synced when signal returns. Built for tunnels.</p>
+          <p>Once the app is open and the shift is loaded, field work carries on without signal. Pre-starts, clock on/off, and hazard and incident reports are saved on the device and sync later.</p>
         </article>
         <article class="feature-card cleared reveal">
           <div class="feature-icon">CO₂</div>
-          <h3>AASB S2 climate disclosure ready</h3>
-          <p>Scope 1 and Scope 2 emissions auto-calculated from fleet data using Australian National Greenhouse Accounts factors. Daily through yearly reports, one click each.</p>
+          <h3>Emissions records</h3>
+          <p>Type in your Scope 1, 2 and 3 emissions for each month, and see your Scope 1 and 2 months on a chart. ParallaxOS does not work out your monthly totals or write a climate report for you.</p>
         </article>
       </div>
     </div>
@@ -256,22 +254,22 @@
         <article class="portal reveal">
           <span class="portal-tag">Admin Portal · Desktop</span>
           <h3>Run the business</h3>
-          <p>Full sidebar navigation, AI command bar, and one-click Avetta report export for the people running operations from HQ.</p>
+          <p>Full sidebar navigation and an AI command bar for the people running operations from HQ.</p>
           <ul class="portal-points">
-            <li>Dashboard with Sovereign Compliance Status cards</li>
-            <li>Scheduler with FAID fatigue bars per worker</li>
-            <li>Invoicing with EBA-aware penalty rates</li>
-            <li>Medical Booking with RIW Direct Upload</li>
-            <li>Reports, ESG, Document Hub, Asset Matrix</li>
+            <li>Dashboard with shifts, blocked workers and expiring credentials</li>
+            <li>Scheduler with built-in fatigue checks</li>
+            <li>Invoicing from approved timesheets</li>
+            <li>Medical Booking with Cat 1 / 2 / 3 rules</li>
+            <li>Document Hub, Asset Matrix, emissions records</li>
           </ul>
         </article>
 
         <article class="portal reveal">
           <span class="portal-tag">Supervisor Portal · Tablet</span>
           <h3>Supervise the crew</h3>
-          <p>Live GPS map of every worker on site. Pre-start status, FAID score, battery level — all visible in real time.</p>
+          <p>A map of each worker's latest check-in location, with clock-on time and pre-start status.</p>
           <ul class="portal-points">
-            <li>Real-time GPS supervision with worker pins</li>
+            <li>Crew map with worker pins</li>
             <li>Blocked workers visually distinct, unselectable</li>
             <li>One-tap timesheet approval with rejection notes</li>
             <li>Incident logging with photo and GPS in 60 seconds</li>
@@ -285,10 +283,9 @@
           <p>Everything the rigger needs the moment they wake up — tonight's job, the team, the documents, the gates that must clear.</p>
           <ul class="portal-points">
             <li>My Shifts feature card with cleared / blocked status</li>
-            <li>FAID fatigue bar — know before accepting a shift</li>
             <li>Pre-start checklist works offline in Edge Mode</li>
-            <li>Clock on/off with GPS stamp, FAID timer starts</li>
-            <li>Emergency tab: 000, ONRSR, Network Control, hospital</li>
+            <li>Clock on/off with GPS stamp</li>
+            <li>Emergency tab: 000, SES, ONRSR, and network control for ARTC and Aurizon</li>
           </ul>
         </article>
       </div>
@@ -300,20 +297,20 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow" style="border-color: rgba(139, 92, 246, 0.4); background: rgba(139, 92, 246, 0.12); color: var(--status-ai);"><span class="dot" style="background: var(--status-ai); box-shadow: 0 0 10px var(--status-ai);"></span> ParallaxOS AI</span>
-        <h2>Nine specialist agents, <span class="gradient-text">routed automatically.</span></h2>
-        <p>Ask "Can Mike Davies work ARTC tonight?" and the Auto agent routes it to Compliance. Ask "What's the Sunday penalty for a Safeworking Officer?" and Awards cites the EBA clause and dollar amount.</p>
+        <h2>Nine AI agents, <span class="gradient-text">one chat.</span></h2>
+        <p>Start with Auto, the general assistant, or pick a specialist from the menu. Ask Compliance "Is Mike Davies's RIW card current?" Or attach your EBA and ask Awards "What's the Sunday penalty for a Safeworking Officer?"</p>
       </div>
 
       <div class="agents-grid">
-        <article class="agent reveal"><div class="agent-name">Auto</div><h4>Routing agent</h4><p>Routes every plain-English query to the correct specialist agent. The user never has to choose.</p></article>
-        <article class="agent reveal"><div class="agent-name">Compliance</div><h4>Worker readiness</h4><p>RIW cards, medicals, FAID limits, certifications — knows which workers can be deployed where.</p></article>
-        <article class="agent reveal"><div class="agent-name">Documents</div><h4>SWMS &amp; rules Q&amp;A</h4><p>Indexes every uploaded SWMS, EBA, and ARTC network rule. Cited answers in two seconds.</p></article>
-        <article class="agent reveal"><div class="agent-name">ESG</div><h4>Emissions reporting</h4><p>Generates GHG reports with fuel breakdown, Scope 1 &amp; 2, carbon intensity, YTD totals.</p></article>
-        <article class="agent reveal"><div class="agent-name">Awards</div><h4>EBA interpreter</h4><p>Reads your Enterprise Agreement and answers penalty-rate questions with exact clause and dollar amount.</p></article>
-        <article class="agent reveal"><div class="agent-name">Fatigue</div><h4>FAID monitor</h4><p>Triggers at FAID 75/100 — alerts the supervisor, offers to dispatch an Uber, seals the event.</p></article>
-        <article class="agent reveal"><div class="agent-name">Training</div><h4>Recertification</h4><p>Surfaces workers with expiring competencies and finds nearby RIW-approved RTOs with course dates.</p></article>
-        <article class="agent reveal"><div class="agent-name">Medical</div><h4>AHP locator</h4><p>GPS-sorts every Authorised Health Professional by distance, showing Cat 1/2/3 capability and RIW Direct status.</p></article>
-        <article class="agent reveal"><div class="agent-name">Pre-Start</div><h4>Field assistant</h4><p>Guides workers through pre-start checklists offline. Phi-3 Mini on-device for queries when signal drops.</p></article>
+        <article class="agent reveal"><div class="agent-name">Auto</div><h4>General assistant</h4><p>Answers everyday questions. Pick a specialist from the menu when you want one.</p></article>
+        <article class="agent reveal"><div class="agent-name">Compliance</div><h4>Worker readiness</h4><p>Looks up a worker's RIW card, medical, fatigue hours, competencies and site inductions.</p></article>
+        <article class="agent reveal"><div class="agent-name">Documents</div><h4>SWMS &amp; rules Q&amp;A</h4><p>Answers questions about a SWMS, EBA or network rule you attach to the chat.</p></article>
+        <article class="agent reveal"><div class="agent-name">ESG</div><h4>Emissions reporting</h4><p>Answers questions about emissions reporting. Give it your fuel and power figures in the chat, and check its answer.</p></article>
+        <article class="agent reveal"><div class="agent-name">Awards</div><h4>EBA interpreter</h4><p>Answers penalty-rate questions from the Enterprise Agreement you attach to the chat.</p></article>
+        <article class="agent reveal"><div class="agent-name">Fatigue</div><h4>Hours and rest</h4><p>Answers questions about fatigue, hours and rest. The rostering block itself is rule-based.</p></article>
+        <article class="agent reveal"><div class="agent-name">Training</div><h4>Recertification</h4><p>Lists RIW cards, medicals and site inductions that are about to expire, and looks up one worker's competencies.</p></article>
+        <article class="agent reveal"><div class="agent-name">Medical</div><h4>Rail medicals</h4><p>Answers questions about Cat 1, 2 and 3 medicals, and when each worker's medical expires.</p></article>
+        <article class="agent reveal"><div class="agent-name">Pre-Start</div><h4>Field assistant</h4><p>Guides workers through pre-start checklists. The checklist works offline. The AI needs a connection.</p></article>
       </div>
     </div>
   </section>
@@ -323,20 +320,20 @@
     <div class="container">
       <div class="split">
         <div class="reveal">
-          <span class="eyebrow"><span class="dot"></span> The headline number</span>
-          <h2>Seconds versus<br>two to five days.</h2>
+          <span class="eyebrow"><span class="dot"></span> Avetta reporting</span>
+          <h2>Safety counts<br>ready when you need them.</h2>
           <p>The Avetta Compliance Report is the supply-chain risk submission that Tier 1 rail clients — Aurizon, John Holland, ARTC — require every month from their subcontractors. It currently takes most operators between two and five days to compile manually.</p>
-          <p>ParallaxOS assembles the complete report — verified hours, TRIFR, LTIFR, incident summary, D&amp;A records, and insurance status — in seconds, ready to export and upload to Avetta.</p>
+          <p>ParallaxOS counts D&amp;A tests, incidents, near misses and hazards over the last 12 months from your own records, and shows which workers are current on RIW and medicals. You enter the figures in Avetta yourself.</p>
           <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 22px;">
             <a class="btn btn-primary" href="features.html#avetta">See the workflow</a>
-            <a class="btn btn-ghost" href="docs/avetta.html">Read the integration docs</a>
+            <a class="btn btn-ghost" href="docs/avetta.html">Read the Avetta guide</a>
           </div>
         </div>
 
         <div class="reveal">
           <div class="stat-strip">
-            <div class="stat"><b>2–5 days</b><span>Manual compile time</span></div>
-            <div class="stat"><b>Seconds</b><span>Avetta Compliance Report</span></div>
+            <div class="stat"><b>12 months</b><span>D&amp;A and incident counts</span></div>
+            <div class="stat"><b>30 days</b><span>RIW and medicals about to expire</span></div>
           </div>
         </div>
       </div>
@@ -383,7 +380,7 @@
       <div class="cta-banner reveal">
         <span class="eyebrow"><span class="dot"></span> Ready when you are</span>
         <h2>2,400 Australian rail subcontractors are still doing this manually.</h2>
-        <p>Book a 30-minute demo on your live roster and watch ParallaxOS compile a month of compliance in seconds — no spreadsheets, no re-entry.</p>
+        <p>Book a 30-minute demo and see the compliance gate, timesheets and invoices work together.</p>
         <a class="btn btn-primary" href="contact.html#demo">Book a 30-minute demo</a>
       </div>
     </div>
@@ -399,7 +396,7 @@
         <p>The sovereign compliance operating system for Australian rail subcontractors. Built by Parallax Industries Pty Ltd in the Hunter Valley.</p>
         <div class="acn">Parallax Industries Pty Ltd · ACN 695 665 635</div>
       </div>
-      <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="features.html#ai">AI Agents</a></li><li><a href="features.html#edge-mode">Edge Mode</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="features.html#avetta">Avetta integration</a></li></ul></div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="features.html#ai">AI Agents</a></li><li><a href="features.html#edge-mode">Edge Mode</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="features.html#avetta">Avetta reporting</a></li></ul></div>
       <div class="footer-col"><h4>Documentation</h4><ul><li><a href="docs/index.html">Overview</a></li><li><a href="docs/getting-started.html">Getting started</a></li><li><a href="docs/portals.html">Three portals</a></li><li><a href="docs/ai-agents.html">AI agents</a></li></ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Parallax</a></li><li><a href="about.html#mission">Mission</a></li><li><a href="about.html#team">Team</a></li><li><a href="contact.html#demo">Book a demo</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div class="footer-col"><h4>Networks</h4><ul><li>ARTC · Aurizon · TfNSW</li><li>Sydney Metro · QR · V/Line</li><li>MTM · MTS · PTA</li><li>Adelaide Metro · Arc Infrastructure</li><li>BHP rail</li></ul></div>

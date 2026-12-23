@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Security — ParallaxOS Docs</title>
-<meta name="description" content="ParallaxOS security posture — SHA-256 cryptographic seal on every record, TLS 1.3 in transit, AES-256 at rest, Australian-region hosting, row-level security, RBAC, full audit log.">
+<meta name="description" content="ParallaxOS security posture — SHA-256 hash-chained audit log, TLS in transit, AES-256 at rest, Australian-region hosting, row-level security, RBAC.">
 <meta name="theme-color" content="#0B1929">
 <link rel="canonical" href="https://www.parallaxos.com.au/docs/security.html">
 <meta property="og:title" content="Security — ParallaxOS Docs">
-<meta property="og:description" content="ParallaxOS security posture — SHA-256 cryptographic seal on every record, TLS 1.3 in transit, AES-256 at rest, Australian-region hosting, row-level security, RBAC, full audit log.">
+<meta property="og:description" content="ParallaxOS security posture — SHA-256 hash-chained audit log, TLS in transit, AES-256 at rest, Australian-region hosting, row-level security, RBAC.">
 <meta property="og:url" content="https://www.parallaxos.com.au/docs/security.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.parallaxos.com.au/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Security — ParallaxOS Docs">
-<meta name="twitter:description" content="ParallaxOS security posture — SHA-256 cryptographic seal on every record, TLS 1.3 in transit, AES-256 at rest, Australian-region hosting, row-level security, RBAC, full audit log.">
+<meta name="twitter:description" content="ParallaxOS security posture — SHA-256 hash-chained audit log, TLS in transit, AES-256 at rest, Australian-region hosting, row-level security, RBAC.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1929'/%3E%3Cg stroke='%23FF6B00' stroke-width='2' fill='none' stroke-linejoin='round'%3E%3Cpath d='M32 12 L46 20 L46 36 L32 52 L18 36 L18 20 Z'/%3E%3Cpath d='M32 12 L32 52 M18 20 L46 36 M18 36 L46 20' stroke='%23FFFFFF' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='12' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='46' cy='20' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='46' cy='36' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='52' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='36' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='20' r='2' fill='%23FF6B00'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 </head>
 <body>
 
-<div class="edge-banner" role="status" aria-live="polite">Edge Mode active: data sealed locally</div>
+<div class="edge-banner" role="status" aria-live="polite">You are offline</div>
 
 <header class="site-header">
   <div class="container nav">
@@ -61,7 +61,7 @@
       <ul>
         <li><a href="ai-agents.html">AI agents</a></li>
         <li><a href="edge-mode.html">Edge Mode</a></li>
-        <li><a href="avetta.html">Avetta integration</a></li>
+        <li><a href="avetta.html">Avetta reporting</a></li>
       </ul>
       <h4>Legal &amp; trust</h4>
       <ul>
@@ -77,45 +77,44 @@
       <h1>Security at ParallaxOS.</h1>
       <p class="lede">ParallaxOS holds rail compliance data — timesheets, D&amp;A test results, incident reports, identity records — that must stand up to ONRSR audit. Defensibility is engineered in, not bolted on.</p>
 
-      <h2>Cryptographic record seal</h2>
-      <p>Every timesheet, pre-start, D&amp;A test, incident report, and approval is hashed with SHA-256 at the moment of submission. The hash includes the user, device, GPS coordinates, ISO timestamp, and the full payload. The resulting digest is stored alongside the record and cannot be altered without invalidating the seal.</p>
-      <p>This makes records tamper-evident — any modification after submission produces a different hash and is immediately detectable in the audit log.</p>
+      <h2>Tamper-evident audit log</h2>
+      <p>Changes to key records are written to an append-only audit log. This covers worker, medical, D&amp;A, pre-start, competency and permit records, among others. Each entry carries a SHA-256 hash that is linked to the entry before it.</p>
+      <p>This makes the log tamper-evident. If an entry is altered, reordered or removed later, the chain no longer matches and a check of the log shows it. The chain proves the entries have not been changed. It does not prove that what someone entered was correct.</p>
 
       <h2>Encryption</h2>
       <ul>
-        <li><strong>In transit:</strong> TLS 1.3, modern cipher suites only, HSTS preloaded.</li>
+        <li><strong>In transit:</strong> TLS 1.2 or later (1.3 where supported).</li>
         <li><strong>At rest:</strong> AES-256 on Supabase (PostgreSQL) with encrypted file storage.</li>
         <li><strong>Database row-level security:</strong> every table has RLS policies — no client query can return another company's data even if the application code has a bug.</li>
-        <li><strong>Local mobile storage:</strong> WatermelonDB encrypted at the OS level; offline records carry their own SHA-256 seal and device-keyed signature.</li>
+        <li><strong>On the device:</strong> entries made offline are kept in the app's storage on the device until they sync. Recently viewed rosters, worker and compliance records are kept on the device too. Both rely on the device's own lock and encryption, so use a passcode. Changes to bank, tax and health records are not accepted offline.</li>
       </ul>
 
       <h2>Hosting &amp; data residency</h2>
-      <p>ParallaxOS is hosted in Australian regions (AWS Sydney). Data does not leave Australia. This is a deliberate sovereignty choice — Australian rail compliance data, on Australian infrastructure, under Australian jurisdiction.</p>
+      <p>The primary database, uploaded files and sign-in system are hosted in Australia (AWS Sydney, ap-southeast-2). This is a deliberate sovereignty choice: your rail compliance records are stored onshore.</p>
+      <p>Some data is handled overseas. A short list of subprocessors handles data for AI features, error monitoring, sign-in email, payments, push notifications, weather and the network edge. Documents you ask the AI features to read are sent to Anthropic in the United States. Supabase, our database provider, can have limited support access from the United States. Each subprocessor is listed under <a href="#subprocessors">Subprocessors</a> with its purpose and region.</p>
 
       <h2>Authentication</h2>
       <ul>
-        <li>Email + password with bcrypt hashing (Starter, Professional)</li>
-        <li>SSO / OAuth via Google Workspace and Microsoft 365 (Enterprise)</li>
-        <li>Worker Portal: biometric authentication on supported devices (Face ID / fingerprint)</li>
-        <li>Optional 2FA on all admin accounts (TOTP)</li>
+        <li>Email + password with bcrypt hashing</li>
+        <li>On the roadmap, not available yet: single sign-on via Google Workspace and Microsoft 365</li>
+        <li>Two-factor sign-in with an authenticator app (TOTP) is available, and can be required for admin, supervisor and external-organisation roles</li>
       </ul>
 
       <h2>Authorisation &amp; RBAC</h2>
-      <p>Role-based access control on Enterprise lets you separate concerns — payroll officers see timesheets but cannot change billing settings, site administrators see field operations but cannot view payroll data. Every permission decision is logged.</p>
+      <p>Access depends on role: administrator, supervisor or worker, with separate logins for principals and suppliers. Role changes and access removals are recorded in the audit log.</p>
 
-      <h2>Audit log</h2>
-      <p>Every action in the system is recorded — who changed what, when, from which IP, with which device fingerprint. The audit log is exportable on Enterprise and is the canonical reference if ONRSR or an internal HSEQ team needs to reconstruct a timeline.</p>
+      <h2>What the audit log records</h2>
+      <p>Each entry records who made the change, what was changed and when. For sensitive records it lists the fields that changed, not their contents. Sign-ins, role changes and data exports are recorded too. The audit log is exportable on Enterprise, and helps ONRSR or an internal HSEQ team reconstruct a timeline.</p>
 
       <h2>Vulnerability management</h2>
       <ul>
-        <li>Dependencies are scanned daily by GitHub Dependabot and Snyk.</li>
-        <li>Static analysis runs in CI on every commit.</li>
-        <li>Penetration testing on an annual cadence (Enterprise customers receive the executive summary on request).</li>
+        <li>Dependencies are checked weekly by GitHub Dependabot, and by npm audit in CI.</li>
+        <li>Static analysis (CodeQL) and secret scanning run in CI on every pull request.</li>
         <li>Coordinated disclosure: report vulnerabilities to <a href="mailto:security@parallaxos.com.au">security@parallaxos.com.au</a>.</li>
       </ul>
 
       <h2>Incident response</h2>
-      <p>Security incidents are triaged within four hours of detection. Affected customers are notified within 24 hours of confirmation, with a remediation timeline included. Post-incident reviews are shared with Enterprise customers via the customer success manager.</p>
+      <p>If a data breach affects a customer's data, we notify that customer without undue delay, and in any event within 72 hours of becoming aware of it.</p>
 
       <h2>Data export &amp; deletion</h2>
       <ul>
@@ -124,26 +123,33 @@
         <li>Account closure: data is retained for 90 days post-closure, then deleted, except where law requires longer retention.</li>
       </ul>
 
-      <h2>Subprocessors</h2>
+      <h2 id="subprocessors">Subprocessors</h2>
       <p>ParallaxOS uses the following subprocessors. The list is updated when changes occur and Enterprise customers are notified at least 30 days in advance of new subprocessors.</p>
 
       <table class="api-table">
         <thead><tr><th>Subprocessor</th><th>Purpose</th><th>Region</th></tr></thead>
         <tbody>
-          <tr><td>Amazon Web Services</td><td>Compute, storage, networking</td><td>ap-southeast-2 (Sydney)</td></tr>
-          <tr><td>Supabase</td><td>Managed PostgreSQL, auth, realtime, file storage</td><td>ap-southeast-2 (Sydney)</td></tr>
-          <tr><td>Anthropic</td><td>Claude API for ParallaxOS AI agents</td><td>USA (no PII sent; queries scoped per-tenant)</td></tr>
-          <tr><td>Firebase Cloud Messaging</td><td>Push notifications</td><td>Global edge</td></tr>
-          <tr><td>Sentry</td><td>Error tracking</td><td>EU / USA</td></tr>
-          <tr><td>PostHog</td><td>Product analytics (self-hostable; can be disabled per Enterprise customer)</td><td>EU</td></tr>
+          <tr><td>Amazon Web Services</td><td>Compute, storage, networking, notification email (SES)</td><td>ap-southeast-2 (Sydney)</td></tr>
+          <tr><td>Supabase</td><td>Managed PostgreSQL, auth, realtime, file storage</td><td>ap-southeast-2 (Sydney). Limited support access from the US</td></tr>
+          <tr><td>Cloudflare</td><td>TLS termination, CDN and firewall in front of the web app and this website; page-view and load-time measurement on this website. Handles IP addresses, request headers and page addresses. Supabase also uses Cloudflare in front of its database and file API</td><td>Global edge (US company; Australian traffic is ordinarily served from Sydney)</td></tr>
+          <tr><td>Anthropic</td><td>Claude API for the AI features. Receives in full the documents, scans and photos submitted to an AI feature; onboarding packs can contain identity, tax file number, bank, criminal-history and medical details. Also receives questions to the AI assistant and the records needed to answer them, which can include worker names, roles, RIW card numbers, compliance status, medical category and expiry, and drug and alcohol test dates</td><td>USA</td></tr>
+          <tr><td>Voyage AI</td><td>Search index for your knowledge base. Receives the text of the documents you add and the questions asked of them</td><td>USA</td></tr>
+          <tr><td>Stripe</td><td>Subscription billing and payments</td><td>USA</td></tr>
+          <tr><td>Resend</td><td>Sign-in email, such as password resets</td><td>USA</td></tr>
+          <tr><td>Google</td><td>Business email; web fonts</td><td>USA</td></tr>
+          <tr><td>Firebase Cloud Messaging</td><td>Push notifications, if you turn them on. Some browsers use their own push service instead</td><td>Global edge</td></tr>
+          <tr><td>Sentry</td><td>Error tracking, performance and masked session replay</td><td>Germany (EU)</td></tr>
+          <tr><td>Open-Meteo</td><td>Weather forecasts. Receives location coordinates only, with no name or account</td><td>Europe</td></tr>
+          <tr><td>ElevenLabs, OpenAI</td><td>Optional voice narration, only if you switch it on. Receives narration scripts, not worker data</td><td>USA</td></tr>
+          <tr><td>Integrations you connect</td><td>For example Xero. Receives the data you instruct us to send</td><td>Per provider</td></tr>
         </tbody>
       </table>
 
       <h2>Security questionnaires</h2>
-      <p>For Tier 1 procurement teams running supply-chain security questionnaires, contact <a href="mailto:security@parallaxos.com.au">security@parallaxos.com.au</a>. We have completed CAIQ-Lite and Avetta security PQF submissions and can return a turnaround within five business days.</p>
+      <p>For Tier 1 procurement teams running supply-chain security questionnaires, contact <a href="mailto:security@parallaxos.com.au">security@parallaxos.com.au</a>.</p>
 
       <div class="next-prev">
-        <a href="avetta.html"><small>← Previous</small><b>Avetta integration</b></a>
+        <a href="avetta.html"><small>← Previous</small><b>Avetta reporting</b></a>
         <a href="privacy.html" class="next"><small>Next →</small><b>Privacy</b></a>
       </div>
     </article>
@@ -159,7 +165,7 @@
         <p>The sovereign compliance operating system for Australian rail subcontractors. Built by Parallax Industries Pty Ltd in the Hunter Valley.</p>
         <div class="acn">Parallax Industries Pty Ltd · ACN 695 665 635</div>
       </div>
-      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta integration</a></li></ul></div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta reporting</a></li></ul></div>
       <div class="footer-col"><h4>Documentation</h4><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="portals.html">Three portals</a></li><li><a href="ai-agents.html">AI agents</a></li></ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About Parallax</a></li><li><a href="../about.html#mission">Mission</a></li><li><a href="../about.html#team">Team</a></li><li><a href="../contact.html#demo">Book a demo</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
       <div class="footer-col"><h4>Networks</h4><ul><li>ARTC · Aurizon · TfNSW</li><li>Sydney Metro · QR · V/Line</li><li>MTM · MTS · PTA</li><li>Adelaide Metro · Arc Infrastructure</li><li>BHP rail</li></ul></div>

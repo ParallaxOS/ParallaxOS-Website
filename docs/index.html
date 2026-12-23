@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Documentation — ParallaxOS</title>
-<meta name="description" content="ParallaxOS documentation — platform overview, getting started, the three portals, the nine AI agents, Edge Mode architecture, Avetta integration, and security.">
+<meta name="description" content="ParallaxOS documentation — platform overview, getting started, the three portals, the nine AI agents, Edge Mode architecture, Avetta reporting, and security.">
 <meta name="theme-color" content="#0B1929">
 <link rel="canonical" href="https://www.parallaxos.com.au/docs/">
 <meta property="og:title" content="Documentation — ParallaxOS">
-<meta property="og:description" content="ParallaxOS documentation — platform overview, getting started, the three portals, the nine AI agents, Edge Mode architecture, Avetta integration, and security.">
+<meta property="og:description" content="ParallaxOS documentation — platform overview, getting started, the three portals, the nine AI agents, Edge Mode architecture, Avetta reporting, and security.">
 <meta property="og:url" content="https://www.parallaxos.com.au/docs/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.parallaxos.com.au/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Documentation — ParallaxOS">
-<meta name="twitter:description" content="ParallaxOS documentation — platform overview, getting started, the three portals, the nine AI agents, Edge Mode architecture, Avetta integration, and security.">
+<meta name="twitter:description" content="ParallaxOS documentation — platform overview, getting started, the three portals, the nine AI agents, Edge Mode architecture, Avetta reporting, and security.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1929'/%3E%3Cg stroke='%23FF6B00' stroke-width='2' fill='none' stroke-linejoin='round'%3E%3Cpath d='M32 12 L46 20 L46 36 L32 52 L18 36 L18 20 Z'/%3E%3Cpath d='M32 12 L32 52 M18 20 L46 36 M18 36 L46 20' stroke='%23FFFFFF' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='12' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='46' cy='20' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='46' cy='36' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='52' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='36' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='20' r='2' fill='%23FF6B00'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 </head>
 <body>
 
-<div class="edge-banner" role="status" aria-live="polite">Edge Mode active: data sealed locally</div>
+<div class="edge-banner" role="status" aria-live="polite">You are offline</div>
 
 <header class="site-header">
   <div class="container nav">
@@ -61,7 +61,7 @@
       <ul>
         <li><a href="ai-agents.html">AI agents</a></li>
         <li><a href="edge-mode.html">Edge Mode</a></li>
-        <li><a href="avetta.html">Avetta integration</a></li>
+        <li><a href="avetta.html">Avetta reporting</a></li>
       </ul>
       <h4>Legal &amp; trust</h4>
       <ul>
@@ -82,9 +82,9 @@
       </div>
 
       <h2>What is ParallaxOS?</h2>
-      <p>ParallaxOS replaces the spreadsheets, paper forms, and email chains of Australian rail compliance with one purpose-built platform. It runs across three portals — Admin (desktop), Supervisor (tablet), and Worker (mobile) — wired into every major Australian rail network and to Avetta, RIW, Xero, and MYOB.</p>
+      <p>ParallaxOS replaces the spreadsheets, paper forms, and email chains of Australian rail compliance with one purpose-built platform. It runs across three portals — Admin (desktop), Supervisor (tablet), and Worker (mobile). Role requirements for ARTC and UGL Regional Linx are built in, and you can add other networks' requirements. It also sends invoices to Xero, and counts the D&amp;A tests and incidents you report to Avetta.</p>
 
-      <p>The core promise: replace two to five days of manual compliance admin every month with a system that generates the Avetta Compliance Report in three seconds, ready to export and upload to Avetta.</p>
+      <p>The core promise: RIW cards, medicals, fatigue hours and site inductions are checked before a worker is rostered, and the records behind each check are in one place.</p>
 
       <h2>How the documentation is organised</h2>
 
@@ -98,17 +98,17 @@
       <h3>Platform concepts</h3>
       <p>The architectural ideas that make ParallaxOS work for rail.</p>
       <ul>
-        <li><a href="ai-agents.html">AI agents</a> — the nine specialist agents and the Auto router.</li>
+        <li><a href="ai-agents.html">AI agents</a> — the Auto assistant and the eight specialists.</li>
         <li><a href="edge-mode.html">Edge Mode</a> — offline-first architecture for tunnels and dead zones.</li>
-        <li><a href="avetta.html">Avetta integration</a> — the three-second Avetta Compliance Report.</li>
+        <li><a href="avetta.html">Avetta reporting</a> — what ParallaxOS counts for Avetta, and what you enter yourself.</li>
       </ul>
 
       <h3>Legal &amp; trust</h3>
       <ul>
-        <li><a href="security.html">Security</a> — cryptographic seal, encryption, hosting.</li>
+        <li><a href="security.html">Security</a> — audit log, encryption, hosting.</li>
         <li><a href="privacy.html">Privacy</a> — Privacy Act compliance and data handling.</li>
         <li><a href="terms.html">Terms</a> — terms of service.</li>
-        <li><a href="status.html">Status</a> — live system health.</li>
+        <li><a href="status.html">Status</a> — service targets and integrations.</li>
       </ul>
 
       <hr>
@@ -119,7 +119,7 @@
 
       <ul style="list-style: none; margin-left: 0;">
         <li style="margin: 8px 0;"><span class="badge cleared">Cleared</span> — worker is compliant and rosterable</li>
-        <li style="margin: 8px 0;"><span class="badge blocked">Blocked</span> — worker cannot be assigned (FAID, expired cert, D&amp;A positive)</li>
+        <li style="margin: 8px 0;"><span class="badge blocked">Blocked</span> — worker cannot be assigned (fatigue hours, expired cert, D&amp;A positive)</li>
         <li style="margin: 8px 0;"><span class="badge warning">Warning</span> — action required (expiring within 30 days)</li>
         <li style="margin: 8px 0;"><span class="badge info">Info</span> — informational only</li>
         <li style="margin: 8px 0;"><span class="badge ai">AI</span> — generated or actioned by ParallaxOS AI</li>
@@ -129,7 +129,7 @@
       <p>Code samples use <span class="inline-code">JetBrains&nbsp;Mono</span> and follow the platform's actual conventions.</p>
 
       <h2>Need help?</h2>
-      <p>Email <a href="mailto:support@parallaxos.com.au">support@parallaxos.com.au</a>. Professional and Enterprise plans include priority support with a 4-hour SLA. For sales or enterprise enquiries, see <a href="../contact.html">Contact</a>.</p>
+      <p>Email <a href="mailto:support@parallaxos.com.au">support@parallaxos.com.au</a>. Priority Support is a paid add-on. For sales or enterprise enquiries, see <a href="../contact.html">Contact</a>.</p>
 
       <div class="next-prev">
         <a href="../index.html"><small>← Back</small><b>Marketing site</b></a>
@@ -148,7 +148,7 @@
         <p>The sovereign compliance operating system for Australian rail subcontractors. Built by Parallax Industries Pty Ltd in the Hunter Valley.</p>
         <div class="acn">Parallax Industries Pty Ltd · ACN 695 665 635</div>
       </div>
-      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta integration</a></li></ul></div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta reporting</a></li></ul></div>
       <div class="footer-col"><h4>Documentation</h4><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="portals.html">Three portals</a></li><li><a href="ai-agents.html">AI agents</a></li></ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About Parallax</a></li><li><a href="../about.html#mission">Mission</a></li><li><a href="../about.html#team">Team</a></li><li><a href="../contact.html#demo">Book a demo</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
       <div class="footer-col"><h4>Networks</h4><ul><li>ARTC · Aurizon · TfNSW</li><li>Sydney Metro · QR · V/Line</li><li>MTM · MTS · PTA</li><li>Adelaide Metro · Arc Infrastructure</li><li>BHP rail</li></ul></div>
