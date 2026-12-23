@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Getting started — ParallaxOS Docs</title>
-<meta name="description" content="Stand up your ParallaxOS deployment in 30 minutes. Account setup, network configuration, EBA loading, importing your workforce, and your first Avetta Compliance Report.">
+<meta name="description" content="Stand up your ParallaxOS deployment in 30 minutes. Account setup, network configuration, EBA loading, importing your workforce, and your first approved timesheet.">
 <meta name="theme-color" content="#0B1929">
 <link rel="canonical" href="https://www.parallaxos.com.au/docs/getting-started.html">
 <meta property="og:title" content="Getting started — ParallaxOS Docs">
-<meta property="og:description" content="Stand up your ParallaxOS deployment in 30 minutes. Account setup, network configuration, EBA loading, importing your workforce, and your first Avetta Compliance Report.">
+<meta property="og:description" content="Stand up your ParallaxOS deployment in 30 minutes. Account setup, network configuration, EBA loading, importing your workforce, and your first approved timesheet.">
 <meta property="og:url" content="https://www.parallaxos.com.au/docs/getting-started.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.parallaxos.com.au/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Getting started — ParallaxOS Docs">
-<meta name="twitter:description" content="Stand up your ParallaxOS deployment in 30 minutes. Account setup, network configuration, EBA loading, importing your workforce, and your first Avetta Compliance Report.">
+<meta name="twitter:description" content="Stand up your ParallaxOS deployment in 30 minutes. Account setup, network configuration, EBA loading, importing your workforce, and your first approved timesheet.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1929'/%3E%3Cg stroke='%23FF6B00' stroke-width='2' fill='none' stroke-linejoin='round'%3E%3Cpath d='M32 12 L46 20 L46 36 L32 52 L18 36 L18 20 Z'/%3E%3Cpath d='M32 12 L32 52 M18 20 L46 36 M18 36 L46 20' stroke='%23FFFFFF' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='12' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='46' cy='20' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='46' cy='36' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='52' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='36' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='20' r='2' fill='%23FF6B00'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 </head>
 <body>
 
-<div class="edge-banner" role="status" aria-live="polite">Edge Mode active: data sealed locally</div>
+<div class="edge-banner" role="status" aria-live="polite">You are offline</div>
 
 <header class="site-header">
   <div class="container nav">
@@ -61,7 +61,7 @@
       <ul>
         <li><a href="ai-agents.html">AI agents</a></li>
         <li><a href="edge-mode.html">Edge Mode</a></li>
-        <li><a href="avetta.html">Avetta integration</a></li>
+        <li><a href="avetta.html">Avetta reporting</a></li>
       </ul>
       <h4>Legal &amp; trust</h4>
       <ul>
@@ -75,46 +75,48 @@
     <article class="docs-content">
       <span class="overline">Getting started</span>
       <h1>Stand up ParallaxOS in 30 minutes.</h1>
-      <p class="lede">This guide walks a new admin from invite email to first Avetta Compliance Report. By the end, your team is rostered, your EBA is loaded, and you've generated a real, sealed compliance report.</p>
+      <p class="lede">This guide walks a new admin from invite email to first approved timesheet. By the end, your team is imported, your EBA is loaded, and your first shift is approved.</p>
 
       <div class="callout brand">
-        <b>Prerequisites:</b> An invite email from your account manager (or a Starter trial signup), your Enterprise Agreement document (PDF), a CSV of your workforce, and the networks you operate on.
+        <b>Prerequisites:</b> An invite email from your account manager, your Enterprise Agreement document (PDF), a CSV of your workforce, and the networks you operate on.
       </div>
 
       <h2>1 · Accept your invite and set up the company</h2>
-      <p>Click the link in your invite email. ParallaxOS asks for the company ABN, the trading name, and the primary networks you operate on. We use this to scope your compliance ruleset — Aurizon vs ARTC have different safeworking competency requirements, and TfNSW overrides the national Cat 3 medical interval to every five years regardless of age.</p>
+      <p>Click the link in your invite email. ParallaxOS asks for your company name, state, ABN and ACN, the accounting software you use, and your logo. You set the network later, on each project and job. Role requirements for ARTC and UGL Regional Linx are built in, and you can add other networks' requirements.</p>
 
       <pre class="code-block"><span class="c"># What ParallaxOS captures during signup</span>
 <span class="k">company:</span>
+  name: <span class="s">"Northline Rail Services Pty Ltd"</span>
+  state: <span class="s">"NSW"</span>
   abn: <span class="s">"00 000 000 000"</span>
-  trading_name: <span class="s">"Northline Rail Services Pty Ltd"</span>
-  networks: [<span class="s">"ARTC"</span>, <span class="s">"Aurizon"</span>, <span class="s">"TfNSW"</span>]
-  primary_corridor: <span class="s">"Hunter Valley"</span>
-  worker_capacity: <span class="n">15</span>  <span class="c"># Professional tier</span></pre>
+  acn: <span class="s">"000 000 000"</span>
+  accounting: <span class="s">"Xero"</span>
+  logo: <span class="s">"your-logo.png"</span></pre>
 
       <h2>2 · Import your workforce</h2>
-      <p>Upload a CSV of your workers with their RIW card numbers, role, and current network competencies. ParallaxOS validates each RIW number against the RIW system on Professional and Enterprise tiers. Workers receive an SMS invite to install the Worker Portal app and complete onboarding.</p>
+      <p>Upload a CSV of your workers with their RIW card numbers, job roles and networks. RIW numbers are held as you enter them, not checked against the RIW system: a direct connection is planned, pending a partner API agreement with the RIW operator. You then invite each worker to set up their Worker Portal login and complete onboarding.</p>
 
-      <p>The minimum CSV columns:</p>
+      <p>These are the CSV columns that are saved. Only <span class="inline-code">name</span> is required:</p>
       <ul>
-        <li><span class="inline-code">first_name</span>, <span class="inline-code">last_name</span>, <span class="inline-code">email</span>, <span class="inline-code">mobile</span></li>
-        <li><span class="inline-code">role</span> — e.g. Safeworking Officer, Track Maintainer, Lookout</li>
-        <li><span class="inline-code">riw_card_number</span> — for compliance verification</li>
-        <li><span class="inline-code">medical_category</span> — Cat 1, Cat 2, or Cat 3</li>
-        <li><span class="inline-code">medical_expiry</span> — ISO date</li>
+        <li><span class="inline-code">name</span>, <span class="inline-code">email</span>, <span class="inline-code">phone</span></li>
+        <li><span class="inline-code">classification</span>: the job role, such as Safeworking Officer, Track Maintainer or Lookout</li>
+        <li><span class="inline-code">riw_card</span>: the RIW card number</li>
+        <li><span class="inline-code">networks</span>: separated by a bar, for example ARTC|Aurizon</li>
+        <li><span class="inline-code">medical_status</span>: current, expiring, expired or unknown</li>
+        <li><span class="inline-code">notes</span></li>
       </ul>
 
       <div class="callout">
-        ParallaxOS will flag any rows where the medical category does not match the role (e.g. a Safeworking Officer with a Cat 3 medical), and any RIW card numbers that fail verification. You can fix these in-place before committing the import.
+        Use these column names. A column with a name ParallaxOS does not recognise is left out, so check the RIW numbers after the import. Employee IDs and portal roles are not imported. You choose the portal role (worker, supervisor or admin) when you invite each person. Imported workers start as blocked until their RIW and medical records are in place.
       </div>
 
       <h2>3 · Load your Enterprise Agreement</h2>
-      <p>Upload your EBA as a PDF. ParallaxOS AI's Awards agent indexes every clause. From this point onwards, when you ask <em>"What's the Sunday penalty rate for a Safeworking Officer?"</em> the platform returns the exact rate with the clause citation.</p>
+      <p>Upload your EBA as a PDF. ParallaxOS reads the base rates, penalties and overtime rules from it, and shows them to you to check and correct. To ask about a clause, attach the EBA to the AI chat and ask your question there.</p>
 
-      <p>The EBA also drives the invoicing engine — base rates, overtime triggers (&gt;10h ordinary, &gt;38h weekly), night shift penalties, weekend penalties, callout allowances, travel and meal allowances are all read from your agreement and applied automatically when you generate an invoice.</p>
+      <p>These rules are used to work out penalties and overtime for pay when a timesheet is approved. They are not used for client invoices. An invoice uses each worker's charge-out rate.</p>
 
       <h2>4 · Configure compliance gates</h2>
-      <p>Compliance gates determine when a worker is automatically blocked from being rostered. The defaults are sensible, but on Enterprise you can tune the thresholds.</p>
+      <p>Compliance gates determine when a worker is automatically blocked from being rostered. The defaults below apply to every company. There is no screen to change the hours limits yet, so talk to us if you need different ones. An admin can switch the fatigue check off in the Scheduler, and that change is logged.</p>
 
       <div class="api-table">
         <table style="width: 100%; border-collapse: collapse;">
@@ -122,37 +124,37 @@
           <tbody>
             <tr><td>RIW card</td><td>Must be current</td><td>Worker shows as <span class="badge blocked">BLOCKED</span> in scheduler</td></tr>
             <tr><td>Medical clearance</td><td>Within validity period</td><td>Cat-aware blocking; cannot accept shifts</td></tr>
-            <tr><td>FAID score</td><td>≤ 75/100</td><td>Above threshold triggers Fatigue Agent + supervisor alert</td></tr>
-            <tr><td>D&amp;A result</td><td>Negative</td><td>Positive result → immediate block + supervisor push notification</td></tr>
-            <tr><td>Pre-start</td><td>Completed before clock-on</td><td>Timesheet flagged; supervisor required to investigate before approval</td></tr>
+            <tr><td>Fatigue hours</td><td>Within your hours limits</td><td>Assignment is blocked and the reason is shown</td></tr>
+            <tr><td>D&amp;A result</td><td>Negative</td><td>Positive result → worker is blocked from new shifts</td></tr>
+            <tr><td>Pre-start</td><td>Expected before clock-on</td><td>A missing pre-start does not stop clock-on. The timesheet shows a No pre-start tag in the Admin Portal</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2>5 · Add your first job and roster a shift</h2>
-      <p>Create a Job (e.g. "J001 — Aurizon Muswellbrook · Overnight Maintenance"), specify the network, the corridor, and the contract value. Then open the Scheduler.</p>
-      <p>Double-click any cell in the Schedule view to create a shift pre-filled with that worker and day. The compliance engine validates the assignment in real time — if the shift would breach the worker's FAID limit or their RIW has lapsed, the assignment is rejected with a specific reason ("FAID will reach 76/100 after this shift").</p>
+      <p>Create a Job (e.g. "J001 — Aurizon Muswellbrook · Overnight Maintenance"), and set the network, client, location and dates. Then open the Scheduler.</p>
+      <p>Double-click any cell in the Schedule view to create a shift pre-filled with that worker and day. The compliance engine validates the assignment in real time — if the shift would take the worker over a fatigue hours limit or their RIW has lapsed, the assignment is rejected with a specific reason.</p>
 
       <h2>6 · Run a pre-start, clock on, and submit a timesheet</h2>
-      <p>Open the Worker Portal on a phone (or in browser preview from the Admin Portal). The worker sees their upcoming shift with job, location, supervisor contact, required documents, and weather. They tap <strong>Pre-Start</strong> to complete the five-section digital checklist (PPE, site safety, fitness, equipment, environmental). On submission, the pre-start is GPS-stamped and SHA-256 sealed.</p>
+      <p>Open the Worker Portal on a phone. The worker sees their upcoming shift with job, location, time and supervisor. They open the shift to see the job's documents in the <strong>Docs</strong> tab. They tap <strong>Pre-Start</strong> to complete the digital checklist (PPE, site and track safety, fitness for duty, equipment and tools). On submission, the pre-start is GPS-stamped where the worker allows location, and recorded in the audit log.</p>
 
-      <p>At the start of the shift the worker taps <strong>Clock On</strong>, which captures GPS coordinates and starts the FAID timer. At the end, <strong>Clock Off</strong> captures the close-out GPS and seals the timesheet.</p>
+      <p>At the start of the shift the worker taps <strong>Clock On</strong>, which captures GPS coordinates where the worker allows location. At the end, <strong>Clock Off</strong> captures the close-out GPS.</p>
 
-      <h2>7 · Approve the timesheet and generate your first Avetta Compliance Report</h2>
-      <p>Back in the Admin Portal, the timesheet appears in <strong>Timesheets → Pending</strong>. The supervisor verifies on site via QR handshake. Bulk-approve all pending timesheets in one tap.</p>
+      <h2>7 · Approve the timesheet and check your counts for Avetta</h2>
+      <p>Back in the Admin Portal, the timesheet appears in <strong>Timesheets → Pending</strong>. The supervisor reviews and approves it in the app. Bulk-approve all pending timesheets in one tap.</p>
 
-      <p>Now navigate to <strong>Reports → Avetta Compliance Report</strong>, select the period, and click <strong>Generate</strong>. The report assembles in three seconds: verified hours, TRIFR, LTIFR, incident summary, D&amp;A records, insurance status. Download the submission-ready PDF + ZIP and upload it to the Avetta portal.</p>
+      <p>Now open <strong>Sustainability</strong>. It counts D&amp;A tests, incidents, near misses and hazards. The counts cover the last 12 months. You enter the figures in Avetta yourself. Do not use the TRIFR, LTIFR or recordable incident figures shown in the app. They are placeholders. See <a href="avetta.html">Avetta reporting</a>.</p>
 
       <div class="callout brand">
-        <b>You're done.</b> Everything else in the platform — Scheduler swap workflows, Document Hub returns, Asset Matrix, the nine AI agents, Edge Mode in tunnels — builds on top of these primitives.
+        <b>You're done.</b> The rest of the platform builds on these steps: the Document Hub, the Asset Matrix, the nine AI agents, and Edge Mode in tunnels.
       </div>
 
       <h2>What to read next</h2>
       <ul>
         <li><a href="portals.html">Three portals</a> — when to use Admin, Supervisor, and Worker views.</li>
-        <li><a href="ai-agents.html">AI agents</a> — how to ask the right question of the right specialist.</li>
+        <li><a href="ai-agents.html">AI agents</a> — what each one can answer, and how to pick one.</li>
         <li><a href="edge-mode.html">Edge Mode</a> — what works offline, and how sync works when signal returns.</li>
-        <li><a href="avetta.html">Avetta integration</a> — what's actually inside the report and how to export it.</li>
+        <li><a href="avetta.html">Avetta reporting</a> — what ParallaxOS counts for Avetta, and what you enter yourself.</li>
       </ul>
 
       <div class="next-prev">
@@ -172,7 +174,7 @@
         <p>The sovereign compliance operating system for Australian rail subcontractors. Built by Parallax Industries Pty Ltd in the Hunter Valley.</p>
         <div class="acn">Parallax Industries Pty Ltd · ACN 695 665 635</div>
       </div>
-      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta integration</a></li></ul></div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta reporting</a></li></ul></div>
       <div class="footer-col"><h4>Documentation</h4><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="portals.html">Three portals</a></li><li><a href="ai-agents.html">AI agents</a></li></ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About Parallax</a></li><li><a href="../about.html#mission">Mission</a></li><li><a href="../about.html#team">Team</a></li><li><a href="../contact.html#demo">Book a demo</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
       <div class="footer-col"><h4>Networks</h4><ul><li>ARTC · Aurizon · TfNSW</li><li>Sydney Metro · QR · V/Line</li><li>MTM · MTS · PTA</li><li>Adelaide Metro · Arc Infrastructure</li><li>BHP rail</li></ul></div>

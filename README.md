@@ -32,8 +32,7 @@ Pure static HTML / CSS / JavaScript — **no build step, no dependencies**. Drop
 │   ├── portals.html        # Three portals concept
 │   ├── ai-agents.html      # The 9 specialist agents
 │   ├── edge-mode.html      # Offline architecture
-│   ├── avetta.html         # 3-second Monthly Pack
-│   ├── api.html            # REST API reference
+│   ├── avetta.html         # What ParallaxOS counts for Avetta
 │   ├── security.html       # Security posture & subprocessors
 │   ├── privacy.html        # Privacy Act compliance
 │   ├── terms.html          # Terms of Service
@@ -134,7 +133,6 @@ GitHub automatically redirects the apex (`parallaxos.com.au`) to the configured 
 | ---------- | -------------------------------------- | --------------------------------------- |
 | `www`      | Marketing site (this repo)             | GitHub Pages                            |
 | `app`      | Production web app (admin portal)      | Supabase / Vercel (separate deployment) |
-| `api`      | Public REST API (Enterprise tier)      | Supabase Edge Functions                 |
 | `status`   | Live system status page (planned)      | TBD                                     |
 
 ### AWS S3 + CloudFront

@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI agents — ParallaxOS Docs</title>
-<meta name="description" content="The nine specialist AI agents in ParallaxOS — Auto router, Compliance, Documents, ESG, Awards, Fatigue, Training, Medical, Pre-Start. How they're routed, how they cite sources.">
+<meta name="description" content="The nine AI agents in ParallaxOS: Auto, the general assistant, and eight specialists for Compliance, Documents, ESG, Awards, Fatigue, Training, Medical and Pre-Start. How to pick one, and how to ask about your own documents.">
 <meta name="theme-color" content="#0B1929">
 <link rel="canonical" href="https://www.parallaxos.com.au/docs/ai-agents.html">
 <meta property="og:title" content="AI agents — ParallaxOS Docs">
-<meta property="og:description" content="The nine specialist AI agents in ParallaxOS — Auto router, Compliance, Documents, ESG, Awards, Fatigue, Training, Medical, Pre-Start. How they're routed, how they cite sources.">
+<meta property="og:description" content="The nine AI agents in ParallaxOS: Auto, the general assistant, and eight specialists for Compliance, Documents, ESG, Awards, Fatigue, Training, Medical and Pre-Start. How to pick one, and how to ask about your own documents.">
 <meta property="og:url" content="https://www.parallaxos.com.au/docs/ai-agents.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.parallaxos.com.au/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI agents — ParallaxOS Docs">
-<meta name="twitter:description" content="The nine specialist AI agents in ParallaxOS — Auto router, Compliance, Documents, ESG, Awards, Fatigue, Training, Medical, Pre-Start. How they're routed, how they cite sources.">
+<meta name="twitter:description" content="The nine AI agents in ParallaxOS: Auto, the general assistant, and eight specialists for Compliance, Documents, ESG, Awards, Fatigue, Training, Medical and Pre-Start. How to pick one, and how to ask about your own documents.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1929'/%3E%3Cg stroke='%23FF6B00' stroke-width='2' fill='none' stroke-linejoin='round'%3E%3Cpath d='M32 12 L46 20 L46 36 L32 52 L18 36 L18 20 Z'/%3E%3Cpath d='M32 12 L32 52 M18 20 L46 36 M18 36 L46 20' stroke='%23FFFFFF' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='12' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='46' cy='20' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='46' cy='36' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='52' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='36' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='20' r='2' fill='%23FF6B00'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 </head>
 <body>
 
-<div class="edge-banner" role="status" aria-live="polite">Edge Mode active: data sealed locally</div>
+<div class="edge-banner" role="status" aria-live="polite">You are offline</div>
 
 <header class="site-header">
   <div class="container nav">
@@ -61,7 +61,7 @@
       <ul>
         <li><a href="ai-agents.html" class="active">AI agents</a></li>
         <li><a href="edge-mode.html">Edge Mode</a></li>
-        <li><a href="avetta.html">Avetta integration</a></li>
+        <li><a href="avetta.html">Avetta reporting</a></li>
       </ul>
       <h4>Legal &amp; trust</h4>
       <ul>
@@ -74,38 +74,36 @@
 
     <article class="docs-content">
       <span class="overline">Platform concept · ParallaxOS AI</span>
-      <h1>The nine specialist agents.</h1>
-      <p class="lede">ParallaxOS AI is a multi-agent system. The Auto agent routes every plain-English query to the correct specialist, and each specialist is an expert in one part of the rail subcontractor business. Powered by the Anthropic Claude API.</p>
+      <h1>The nine AI agents.</h1>
+      <p class="lede">Auto is the general assistant. The other eight agents each focus on one part of the rail subcontractor business. You pick the agent, then ask in plain English. Powered by the Anthropic Claude API.</p>
 
       <div class="callout ai">
-        <b>Tier note.</b> The Auto routing agent is available on every tier. The eight specialist agents (Compliance, Documents, ESG, Awards, Fatigue, Training, Medical, Pre-Start) are part of Professional and Enterprise. Custom training on your own EBAs and SWMS is Enterprise only.
+        <b>Plan note.</b> The Auto assistant is available on every plan. The eight specialist agents (Compliance, Documents, ESG, Awards, Fatigue, Training, Medical, Pre-Start) come with the AI Specialist Agents module.
       </div>
 
-      <h2>How routing works</h2>
-      <p>You don't pick an agent. You ask a question, and the Auto agent classifies it against the specialist domains, then forwards to the right one. The user sees the answer with the agent name attached for transparency.</p>
+      <h2>How to pick an agent</h2>
+      <p>The chat starts with Auto. To use a specialist, choose it from the menu, then ask your question. The chat shows which agent you have picked. ParallaxOS does not pass your question from one agent to another.</p>
 
-      <pre class="code-block"><span class="c">// Example query lifecycle</span>
-<span class="k">user:</span>    <span class="s">"Can Mike Davies work ARTC tonight?"</span>
-<span class="k">auto:</span>    <span class="s">"→ Compliance agent (worker readiness query)"</span>
-<span class="k">comp:</span>    <span class="s">"Yes. Mike's RIW card is valid until 2027-04-15,
-          his Cat 1 medical is current to 2026-08-22, and
-          his FAID score is 55/100 (rosterable)."</span></pre>
+      <pre class="code-block"><span class="c">// Example, with the Compliance agent picked</span>
+<span class="k">you:</span>    <span class="s">"Is Mike Davies's RIW card current?"</span>
+<span class="k">reply:</span>  <span class="s">"Yes. His RIW card is valid
+         until 2027-04-15."</span></pre>
 
       <h2>The Auto agent</h2>
-      <p>The router. Single responsibility: classify the query and forward it. Returns the specialist's answer verbatim, prefixed with which agent handled it.</p>
+      <p>The general assistant. Use it for everyday questions about your records, or about a file you attach.</p>
 
       <h2>The eight specialists</h2>
 
       <h3>1 · Compliance agent</h3>
-      <p>Knows every worker's exact certification status across every supported network. Answers questions like:</p>
+      <p>Looks up each worker's RIW card, medical, fatigue hours, site inductions and compliance status. Answers questions like:</p>
       <ul>
-        <li><em>"Who can work TfNSW tomorrow?"</em></li>
-        <li><em>"How many of my workers have a current Cat 1 medical?"</em></li>
+        <li><em>"Is Mike Davies's RIW card current?"</em></li>
+        <li><em>"Which medicals expire in the next 30 days?"</em></li>
         <li><em>"What's blocking Asha Patel right now?"</em></li>
       </ul>
 
       <h3>2 · Documents agent</h3>
-      <p>Indexes every uploaded SWMS, EBA, ARTC Network Rule, and network notice. Cited answers in two seconds.</p>
+      <p>Answers questions about a SWMS, EBA, network rule or network notice. Attach it to the chat as a PDF or photo, then ask:</p>
       <ul>
         <li><em>"What does section 4.2 of the J001 SWMS require?"</em></li>
         <li><em>"Where is the emergency evacuation point on the Muswellbrook job?"</em></li>
@@ -113,56 +111,52 @@
       </ul>
 
       <h3>3 · ESG agent</h3>
-      <p>Generates monthly GHG reports with fuel breakdown by asset, Scope 1 and 2 calculations, carbon intensity per hour, and YTD totals — formatted for Avetta ESG submission.</p>
+      <p>Answers questions about emissions reporting. It cannot read the fuel or emissions you have recorded in ParallaxOS, so give it your figures in the chat. Check its answer before you report it.</p>
       <ul>
-        <li><em>"What's our Feb 2026 GHG total?"</em></li>
-        <li><em>"Project Scope 1 emissions for the rest of FY26."</em></li>
-        <li><em>"Generate the AASB S2 climate disclosure for last quarter."</em></li>
+        <li><em>"We used 4,200 litres of diesel in November. What is that in Scope 1?"</em></li>
+        <li><em>"What is the difference between Scope 1 and Scope 2?"</em></li>
       </ul>
 
       <h3>4 · Awards agent</h3>
-      <p>Reads your Enterprise Agreement and answers penalty-rate questions with the exact clause and dollar amount cited.</p>
+      <p>Answers penalty-rate questions from your Enterprise Agreement. Attach it to the chat, then ask. Check the answer against the clause before you rely on it.</p>
       <ul>
-        <li><em>"What penalty rate applies to a Sunday night rail shift for a Safeworking Officer?"</em> → <em>"$153/hr — Clause 14.2(b) of the Enterprise Agreement (base $85 × 1.8 weekend penalty)."</em></li>
+        <li><em>"What penalty rate applies to a Sunday night rail shift for a Safeworking Officer?"</em></li>
         <li><em>"What's the meal allowance for a 14-hour shift?"</em></li>
       </ul>
 
       <h3>5 · Fatigue agent</h3>
-      <p>Triggers automatically when a worker's FAID score exceeds 75/100. Alerts the supervisor by SMS, offers to dispatch an Uber, and seals the FAID event for the compliance record.</p>
+      <p>Answers questions about fatigue, hours and rest. It does not block anyone. The compliance gate checks fatigue hours when a shift is assigned.</p>
 
-      <p>Worked example from the Hunter Valley reference dataset: Mike Davies finishes an 11h 28m shift at Muswellbrook with a FAID of 78/100. Rest period 9.5h, below the 10-hour minimum. Supervisor Ben O'Connor receives an SMS alert instantly. Push notification to Mike: <em>"High fatigue risk — please rest before next shift."</em> Uber dispatched: Driver Raj, 7-min ETA, Muswellbrook Yard. The FAID event is logged and added to the compliance record.</p>
+      <p>Worked example of the gate: Mike Davies is rostered until 06:00 at Muswellbrook. Someone tries to give him a shift that starts at 13:00 the same day. That is a 7-hour break. The default minimum is 8 hours, so the assignment is blocked and the reason is shown.</p>
 
       <h3>6 · Training agent</h3>
-      <p>Identifies workers with expiring competencies and recommends nearby RIW-approved RTOs with course dates and GPS distance.</p>
+      <p>Lists the RIW cards, medicals and site inductions that are about to expire. It can also look up the competencies of a worker you name.</p>
       <ul>
-        <li><em>"Who needs recertification in the next 60 days?"</em></li>
-        <li><em>"Find an Aurizon-recognised SWO refresher course near Muswellbrook this month."</em></li>
+        <li><em>"Which RIW cards expire in the next 60 days?"</em></li>
+        <li><em>"What competencies does Asha Patel hold, and when do they expire?"</em></li>
       </ul>
 
       <h3>7 · Medical agent</h3>
-      <p>Finds GPS-sorted Authorised Health Professionals for any worker needing a medical, showing Cat 1/2/3 capability and live RIW Direct Upload status.</p>
+      <p>Answers questions about Cat 1, 2 and 3 medicals, and when each worker's medical expires.</p>
       <ul>
-        <li><em>"Book Steve Martin's Cat 1 medical at the closest RIW-Direct AHP."</em></li>
+        <li><em>"When does Steve Martin's Cat 1 medical expire?"</em></li>
       </ul>
 
       <h3>8 · Pre-Start agent</h3>
-      <p>Guides workers through their pre-start checklist on mobile. When connectivity drops, a Phi-3 Mini on-device model handles basic queries until signal returns.</p>
+      <p>Guides workers through their pre-start checklist on mobile. The checklist works offline. The AI needs a connection.</p>
 
-      <h2>Conversation history</h2>
-      <p>Conversations persist with full search on Professional and Enterprise — review what the ESG agent said on 3 February, or export an Awards-agent calculation as a PDF for a compliance record.</p>
-
-      <h2>Custom training (Enterprise)</h2>
-      <p>Upload your specific EBAs, ARTC network notices, client contracts, and internal SWMS templates. The platform indexes them so subsequent queries pull from your actual documents. Significantly improves accuracy on domain-specific questions.</p>
+      <h2>Using your own documents</h2>
+      <p>Attach a PDF or photo of an EBA, network notice, contract or SWMS to the chat and ask about it. The chat does not search your uploaded documents by itself. Drafts of SWMS, policies and tender responses do draw on the documents you upload.</p>
 
       <h2>What the AI doesn't do</h2>
       <p>The agents do not make assignment decisions. The compliance gate is rule-based and deterministic — workers are blocked or cleared by hard rules, not by the AI's judgement. The AI surfaces, explains, and recommends; the platform enforces.</p>
 
       <div class="callout warn">
-        <b>Audit trail.</b> Every AI agent response is logged with the timestamp, the routing decision, the source documents cited, and the user. Available to Enterprise customers in the audit log for ONRSR review.
+        <b>Usage log.</b> AI chat requests are logged with user, time, agent and model.
       </div>
 
       <h2>Voice input on mobile</h2>
-      <p>Workers in the field can use voice-to-text with the Pre-Start and Fatigue agents — typing in hi-vis gloves at 04:00 in a tunnel is not realistic.</p>
+      <p>Workers can dictate into the text fields of forms such as the pre-start, where their browser supports it. Typing in hi-vis gloves at 04:00 in a tunnel is not realistic. The AI chat itself is typed.</p>
 
       <div class="next-prev">
         <a href="portals.html"><small>← Previous</small><b>Three portals</b></a>
@@ -181,7 +175,7 @@
         <p>The sovereign compliance operating system for Australian rail subcontractors. Built by Parallax Industries Pty Ltd in the Hunter Valley.</p>
         <div class="acn">Parallax Industries Pty Ltd · ACN 695 665 635</div>
       </div>
-      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta integration</a></li></ul></div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta reporting</a></li></ul></div>
       <div class="footer-col"><h4>Documentation</h4><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="portals.html">Three portals</a></li><li><a href="ai-agents.html">AI agents</a></li></ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About Parallax</a></li><li><a href="../about.html#mission">Mission</a></li><li><a href="../about.html#team">Team</a></li><li><a href="../contact.html#demo">Book a demo</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
       <div class="footer-col"><h4>Networks</h4><ul><li>ARTC · Aurizon · TfNSW</li><li>Sydney Metro · QR · V/Line</li><li>MTM · MTS · PTA</li><li>Adelaide Metro · Arc Infrastructure</li><li>BHP rail</li></ul></div>

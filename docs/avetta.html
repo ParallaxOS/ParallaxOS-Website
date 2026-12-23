@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Avetta integration — ParallaxOS Docs</title>
-<meta name="description" content="How the Avetta Compliance Report is generated for upload to Avetta from ParallaxOS — verified hours, TRIFR, LTIFR, incident summary, D&A records, insurance status. Three seconds, one click.">
+<title>Avetta reporting — ParallaxOS Docs</title>
+<meta name="description" content="How ParallaxOS helps with Avetta reporting: the D&A and incident counts it keeps, the worker checks it shows, and the figures you enter in Avetta yourself.">
 <meta name="theme-color" content="#0B1929">
 <link rel="canonical" href="https://www.parallaxos.com.au/docs/avetta.html">
-<meta property="og:title" content="Avetta integration — ParallaxOS Docs">
-<meta property="og:description" content="How the Avetta Compliance Report is generated for upload to Avetta from ParallaxOS — verified hours, TRIFR, LTIFR, incident summary, D&A records, insurance status. Three seconds, one click.">
+<meta property="og:title" content="Avetta reporting — ParallaxOS Docs">
+<meta property="og:description" content="How ParallaxOS helps with Avetta reporting: the D&A and incident counts it keeps, the worker checks it shows, and the figures you enter in Avetta yourself.">
 <meta property="og:url" content="https://www.parallaxos.com.au/docs/avetta.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.parallaxos.com.au/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Avetta integration — ParallaxOS Docs">
-<meta name="twitter:description" content="How the Avetta Compliance Report is generated for upload to Avetta from ParallaxOS — verified hours, TRIFR, LTIFR, incident summary, D&A records, insurance status. Three seconds, one click.">
+<meta name="twitter:title" content="Avetta reporting — ParallaxOS Docs">
+<meta name="twitter:description" content="How ParallaxOS helps with Avetta reporting: the D&A and incident counts it keeps, the worker checks it shows, and the figures you enter in Avetta yourself.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1929'/%3E%3Cg stroke='%23FF6B00' stroke-width='2' fill='none' stroke-linejoin='round'%3E%3Cpath d='M32 12 L46 20 L46 36 L32 52 L18 36 L18 20 Z'/%3E%3Cpath d='M32 12 L32 52 M18 20 L46 36 M18 36 L46 20' stroke='%23FFFFFF' stroke-width='1.5' opacity='0.85'/%3E%3Ccircle cx='32' cy='12' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='46' cy='20' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='46' cy='36' r='2' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='52' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='36' r='2' fill='%23FF6B00'/%3E%3Ccircle cx='18' cy='20' r='2' fill='%23FF6B00'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 </head>
 <body>
 
-<div class="edge-banner" role="status" aria-live="polite">Edge Mode active: data sealed locally</div>
+<div class="edge-banner" role="status" aria-live="polite">You are offline</div>
 
 <header class="site-header">
   <div class="container nav">
@@ -61,7 +61,7 @@
       <ul>
         <li><a href="ai-agents.html">AI agents</a></li>
         <li><a href="edge-mode.html">Edge Mode</a></li>
-        <li><a href="avetta.html" class="active">Avetta integration</a></li>
+        <li><a href="avetta.html" class="active">Avetta reporting</a></li>
       </ul>
       <h4>Legal &amp; trust</h4>
       <ul>
@@ -74,85 +74,42 @@
 
     <article class="docs-content">
       <span class="overline">Platform concept · Avetta</span>
-      <h1>Avetta integration.</h1>
-      <p class="lede">Avetta is the supply-chain risk management platform used by Tier 1 rail clients — Aurizon, John Holland, ARTC — to qualify subcontractors. Every month they require a safety data submission. ParallaxOS turns it from a 2–5 day exercise into a three-second button click.</p>
+      <h1>Avetta reporting.</h1>
+      <p class="lede">Avetta is the supply-chain risk management platform used by Tier 1 rail clients — Aurizon, John Holland, ARTC — to qualify subcontractors. ParallaxOS counts some of the figures you report there and shows which workers are current. You enter the figures in Avetta yourself.</p>
 
-      <h2>What's in the Avetta Compliance Report</h2>
-      <p>The Avetta Compliance Report is a contractually required submission from every qualified subcontractor. It contains six artefacts:</p>
-
-      <ol>
-        <li><strong>Verified hours</strong> — total compensable hours worked in the period, GPS-verified from approved timesheets.</li>
-        <li><strong>TRIFR</strong> (Total Recordable Injury Frequency Rate) — calculated from incidents logged in the period × 1,000,000 ÷ hours worked.</li>
-        <li><strong>LTIFR</strong> (Lost Time Injury Frequency Rate) — same formula as TRIFR but only counting LTIs.</li>
-        <li><strong>Incident summary</strong> — every supervisor-logged incident with photos, GPS, and outcome.</li>
-        <li><strong>D&amp;A testing records</strong> — tests conducted in the period with chain of custody intact.</li>
-        <li><strong>Insurance status</strong> — Public Liability, Workers Compensation, Professional Indemnity (with expiry dates).</li>
-      </ol>
-
-      <h2>The three-second compile</h2>
-      <p>Every artefact is already in the platform — pulled live, formatted to the Avetta submission template:</p>
-
-      <pre class="code-block"><span class="c">// What the compile actually does</span>
-<span class="k">step 1:</span>  Pull approved timesheets WHERE period = month
-<span class="k">step 2:</span>  Sum hours, count workers, count contracts
-<span class="k">step 3:</span>  Pull incidents WHERE date BETWEEN month_start AND month_end
-<span class="k">step 4:</span>  Calculate TRIFR / LTIFR
-<span class="k">step 5:</span>  Pull D&amp;A test records, verify all sealed
-<span class="k">step 6:</span>  Pull insurance certificates, check expiry
-<span class="k">step 7:</span>  Format to Avetta submission template
-<span class="k">step 8:</span>  Sign with company key, sign with platform key
-<span class="k">step 9:</span>  Render preview UI
-<span class="k">step 10:</span> Export submission-ready PDF + ZIP for upload to Avetta</pre>
-
-      <p>Total time on the Hunter Valley reference dataset, end-to-end: under three seconds.</p>
-
-      <h2>Submission-ready export</h2>
-
-      <p>The Reports page generates a submission-ready Avetta Compliance Report (PDF + ZIP) that you download and upload to the Avetta portal.</p>
-
-      <div class="callout">
-        The Avetta Compliance Report is generated as a downloadable PDF + ZIP that you upload to the Avetta portal.
+      <div class="callout warn">
+        <b>Not available yet.</b> There is no direct link between ParallaxOS and Avetta. A finished Avetta Compliance Report to download is not available yet.
       </div>
 
-      <h2>Real example — February 2026</h2>
-      <p>From the Hunter Valley reference dataset used in product readiness (six reference workers, three Tier 1 contract patterns):</p>
-
-      <div class="api-table">
-        <table style="width: 100%; border-collapse: collapse;">
-          <thead><tr><th>Field</th><th>Value</th></tr></thead>
-          <tbody>
-            <tr><td>Period</td><td>February 2026</td></tr>
-            <tr><td>Verified hours</td><td>448 h</td></tr>
-            <tr><td>Active workers</td><td>6</td></tr>
-            <tr><td>Active contracts</td><td>3 (Aurizon, ARTC, Network Inspection)</td></tr>
-            <tr><td>TRIFR</td><td>0.00</td></tr>
-            <tr><td>LTIFR</td><td>0.00</td></tr>
-            <tr><td>D&amp;A tests conducted</td><td>3 (all negative, all sealed)</td></tr>
-            <tr><td>Public Liability</td><td>Current (expires 25 Feb 2027)</td></tr>
-            <tr><td>Workers Compensation</td><td>Current</td></tr>
-            <tr><td>Avetta ESG PQF</td><td>72 / 100</td></tr>
-            <tr><td>Compile time</td><td>2.8 seconds</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>What this replaces</h2>
-      <p>For most subcontractors, the manual process looks like this:</p>
+      <h2>What ParallaxOS counts for you</h2>
+      <p>Open <strong>Sustainability</strong> in the Admin Portal. The counts come from your own records and cover the last 12 months:</p>
       <ul>
-        <li>Day 1: Pull timesheets from spreadsheets, calculate hours per worker per contract</li>
-        <li>Day 2: Compile incidents, calculate TRIFR/LTIFR by hand</li>
-        <li>Day 3: Find D&amp;A test paperwork (often paper-based, sometimes destroyed by weather), redo any missing chain-of-custody</li>
-        <li>Day 4: Locate insurance certificates, check current, photograph or scan</li>
-        <li>Day 5: Format everything into the Avetta template, upload manually, hope nothing got rejected</li>
+        <li><strong>D&amp;A tests</strong>: tests recorded and negative results.</li>
+        <li><strong>Incidents</strong>: the number reported.</li>
+        <li><strong>Near misses and hazards</strong>: the number reported.</li>
+        <li><strong>Environmental events</strong>: the number reported.</li>
+      </ul>
+      <p>These are counts. They do not include photos, chain-of-custody records or incident details. You cannot choose a different period yet.</p>
+
+      <h2>Which workers are current</h2>
+      <p>Open <strong>Avetta</strong> in the Admin Portal. It checks each worker's RIW card and medical, and gives the reason when a worker is not current. It also shows how many workers have an RIW card or medical that expires in the next 30 days.</p>
+
+      <div class="callout warn">
+        <b>Do not use the TRIFR, LTIFR or recordable incident figures shown in the app.</b> The Avetta page and the Timesheets page show zeros today. A hint in the AI chat panel can also show a TRIFR of 0.00. These figures are placeholders. They are not worked out from your records, so do not enter them in Avetta or send them to a client.
+      </div>
+
+      <h2>Insurance</h2>
+      <p>Record your Public Liability, Workers Compensation and Professional Indemnity expiry dates in <strong>Settings</strong>, so they are in one place when Avetta asks for them.</p>
+
+      <h2>What you work out yourself</h2>
+      <ul>
+        <li><strong>Hours worked</strong>: the hours total is not available for Avetta yet. Use your approved timesheets, but not the TRIFR, LTIFR or recordable incident figures shown on that page.</li>
+        <li><strong>TRIFR and LTIFR</strong>: ParallaxOS does not work out these rates yet. Work them out from your own injury records and hours.</li>
+        <li><strong>The submission</strong>: enter the figures and upload your certificates in your Avetta account.</li>
       </ul>
 
-      <p>ParallaxOS replaces the entire week with one button.</p>
-
-      <h2>Avetta ESG PreQualification Form</h2>
-      <p>Beyond the Avetta Compliance Report, Avetta operates an annual ESG PQF score (0–100). The platform's ESG agent surfaces your current score and recommends actions to improve it. The Hunter Valley reference dataset is at 72/100 with a documented path to 85/100.</p>
-
-      <h2>What about other supply-chain platforms?</h2>
-      <p>Many Tier 1 rail clients use Avetta, but not all. The Avetta Compliance Report export is the flagship integration. The same submission-ready export can be uploaded to alternative platforms such as Pegasus, ComplyWorks, or a client's own portal.</p>
+      <h2>Other supply-chain platforms</h2>
+      <p>You can use the same counts for a client portal or another platform, such as Pegasus. You enter them there yourself too.</p>
 
       <div class="next-prev">
         <a href="edge-mode.html"><small>← Previous</small><b>Edge Mode</b></a>
@@ -171,7 +128,7 @@
         <p>The sovereign compliance operating system for Australian rail subcontractors. Built by Parallax Industries Pty Ltd in the Hunter Valley.</p>
         <div class="acn">Parallax Industries Pty Ltd · ACN 695 665 635</div>
       </div>
-      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta integration</a></li></ul></div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="../features.html">Features</a></li><li><a href="../features.html#ai">AI Agents</a></li><li><a href="../features.html#edge-mode">Edge Mode</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../features.html#avetta">Avetta reporting</a></li></ul></div>
       <div class="footer-col"><h4>Documentation</h4><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="portals.html">Three portals</a></li><li><a href="ai-agents.html">AI agents</a></li></ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="../about.html">About Parallax</a></li><li><a href="../about.html#mission">Mission</a></li><li><a href="../about.html#team">Team</a></li><li><a href="../contact.html#demo">Book a demo</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
       <div class="footer-col"><h4>Networks</h4><ul><li>ARTC · Aurizon · TfNSW</li><li>Sydney Metro · QR · V/Line</li><li>MTM · MTS · PTA</li><li>Adelaide Metro · Arc Infrastructure</li><li>BHP rail</li></ul></div>

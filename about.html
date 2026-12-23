@@ -23,7 +23,7 @@
 </head>
 <body>
 
-<div class="edge-banner" role="status" aria-live="polite">Edge Mode active: data sealed locally</div>
+<div class="edge-banner" role="status" aria-live="polite">You are offline</div>
 
 <header class="site-header">
   <div class="container nav">
@@ -65,7 +65,7 @@
           <span class="eyebrow"><span class="dot"></span> Our mission</span>
           <h2>Replace 2–5 days of monthly compliance admin <span class="gradient-text">for 2,400 subcontractors.</span></h2>
           <p>There are around 2,400 rail subcontractors operating in Australia today. Most of them are still doing compliance with spreadsheets, paper forms, scanned PDFs, and email chains. The Avetta Compliance Report — the supply-chain risk submission required by Tier 1 clients — takes most of them between two and five days every single month.</p>
-          <p>We've built the system that should already exist. ParallaxOS captures every timesheet with GPS and a cryptographic seal, knows every worker's exact compliance status across every network, compiles the Avetta Compliance Report in seconds, ready to export and upload to Avetta.</p>
+          <p>We've built the system that should already exist. ParallaxOS captures timesheets with GPS, keeps a tamper-evident audit log, checks each worker's RIW card, medical, fatigue hours and site inductions before a shift, and counts the D&amp;A tests and incidents you report to Avetta.</p>
           <p>Our job is to give Australian rail subcontractors back the four working days every month they're currently spending on paperwork.</p>
         </div>
 
@@ -73,10 +73,10 @@
           <div style="background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--r-xl); padding: 28px;">
             <div class="overline">What we won't compromise</div>
             <ul class="price-list" style="margin-top: 18px;">
-              <li><b>Sovereignty.</b> Australian-hosted, Australian-run, Australian-owned data.</li>
-              <li><b>Defensibility.</b> Every record is GPS-stamped, sealed, and audit-ready for ONRSR.</li>
+              <li><b>Sovereignty.</b> <span>Database and files hosted in Sydney. You own your data. Our <a href="docs/security.html#subprocessors" style="color: var(--brand);">subprocessor list</a> names the providers we use and where they are.</span></li>
+              <li><b>Defensibility.</b> Changes to key records go into a tamper-evident audit log, ready for an ONRSR audit.</li>
               <li><b>Field reality.</b> Glove-safe targets, brutalist Edge Mode, no app store dependency for offline.</li>
-              <li><b>Network truth.</b> Network-specific compliance for ARTC, Aurizon, TfNSW and the rest. No "close enough" rules.</li>
+              <li><b>Network truth.</b> Role requirements for ARTC and UGL Regional Linx are built in, and you can add other networks' requirements.</li>
               <li><b>Founder access.</b> Direct line to the team while we're scaling. No tier-three call centre.</li>
             </ul>
           </div>
@@ -98,17 +98,17 @@
         <article class="feature-card reveal">
           <div class="feature-icon">J001</div>
           <h3>Aurizon Muswellbrook</h3>
-          <p>Overnight rail work, 22:00–06:00. Multiple Safeworking Officer shifts per week. Cat 1 medicals, ARTC network rules, Aurizon-specific safeworking competencies all enforced.</p>
+          <p>Overnight rail work, 22:00–06:00. Multiple Safeworking Officer shifts per week. Cat 1 medicals and ARTC role requirements are checked before a worker is rostered.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon">J002</div>
           <h3>ARTC Broadmeadow</h3>
-          <p>Track maintenance and inspection contract. Cat 3 medicals, Track Maintainer and Lookout VoCs. SWMS returns tracked against weekly access windows.</p>
+          <p>Track maintenance and inspection contract. Cat 3 medicals, Track Maintainer and Lookout VoCs. SWMS sign-offs recorded for each revision.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon">J003</div>
           <h3>Network Inspection · Hunter Valley</h3>
-          <p>Multi-week network inspection contract. Document Hub returns tracking surfaces five outstanding SWMS each week — chased automatically by SMS before the next access shift.</p>
+          <p>Multi-week network inspection contract. The SWMS register shows who has signed each revision, so you can chase the rest before the next access shift.</p>
         </article>
       </div>
     </div>
@@ -154,16 +154,13 @@
       <div class="section-head">
         <span class="eyebrow"><span class="dot"></span> Where we're going</span>
         <h2>The cross-platform roadmap.</h2>
-        <p>The web prototype is the production admin portal. Mobile follows as a React Native app. PWA bridge gets us into the field tomorrow; native rolls in over the following twelve weeks.</p>
+        <p>ParallaxOS is a web app. All three portals run in the browser and can be installed to a phone or tablet home screen, with no app store needed.</p>
       </div>
 
       <div class="steps">
         <div class="step-row reveal"><div class="num">Now</div><div class="name">Prototype complete <small>Hyper Accelerate</small></div><div class="key">React + Vite + Tailwind on a Hunter Valley reference dataset. Sovereign Protector design system live. 9-agent AI operational on the Claude API.</div></div>
-        <div class="step-row reveal"><div class="num">Stage 1</div><div class="name">PWA bridge <small>2–4 weeks</small></div><div class="key">Service worker, offline cache, "Add to Home Screen" — early adopter pilots can run on any device with a browser. No app store wait.</div></div>
-        <div class="step-row reveal"><div class="num">Stage 1</div><div class="name">React Native build begins <small>iOS + Android</small></div><div class="key">Worker and Supervisor portals as native apps with WatermelonDB offline, NFC, BLE beacons, biometric auth, push notifications.</div></div>
-        <div class="step-row reveal"><div class="num">Stage 2</div><div class="name">Mobile in TestFlight + closed beta <small>~12 weeks</small></div><div class="key">Hardened with field testers. Full Edge Mode. Background GPS. Camera capture. Push notifications via FCM.</div></div>
-        <div class="step-row reveal"><div class="num">Stage 2</div><div class="name">Production web app <small>~12 weeks</small></div><div class="key">SSO/OAuth, Xero/MYOB integration, RIW API, multi-tenant architecture, real-time sync to mobile.</div></div>
-        <div class="step-row reveal"><div class="num">Launch</div><div class="name">App Store + Play Store + production web <small>AusRail 2026</small></div><div class="key">All platforms shipping. First paying customers live. Hyper Accelerate exit milestones met.</div></div>
+        <div class="step-row reveal"><div class="num">Now</div><div class="name">Installable web app <small>PWA</small></div><div class="key">Service worker, offline cache, "Add to Home Screen". Runs on any device with a modern browser. No app store wait.</div></div>
+        <div class="step-row reveal"><div class="num">Next</div><div class="name">Integrations <small>Not available yet</small></div><div class="key">SSO, and an RIW connection pending a partner API agreement with the RIW operator.</div></div>
       </div>
     </div>
   </section>
@@ -191,17 +188,17 @@
         <article class="feature-card reveal">
           <div class="feature-icon">⊕</div>
           <h3>Glove-safe targets</h3>
-          <p>60-pixel minimum touch targets for rigger gloves. We don't ship 32px buttons in field tools. Workers wear gloves; the UI knows it.</p>
+          <p>Large touch targets for the main field actions. Workers wear gloves; the UI knows it.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon">EM</div>
           <h3>Edge Mode is brutalist</h3>
-          <p>The orange offline banner is unmissable, not a subtle icon. When data is being sealed locally instead of synced, the user has the right to know loudly.</p>
+          <p>The orange offline banner is unmissable, not a subtle icon. When data is being saved on the device instead of synced, the user has the right to know loudly.</p>
         </article>
         <article class="feature-card reveal">
           <div class="feature-icon">AI</div>
           <h3>AI-first</h3>
-          <p>The NLP command bar lives in the topbar of every page. The AI panel slides from the right when invoked. Pull intelligence from Claude; push proactive alerts from specialist agents.</p>
+          <p>The AI command bar sits on the admin Dashboard, and an AI button opens the chat from every portal. The agents answer from your records and from files you attach.</p>
         </article>
       </div>
     </div>
@@ -231,7 +228,7 @@
         <p>The sovereign compliance operating system for Australian rail subcontractors. Built by Parallax Industries Pty Ltd in the Hunter Valley.</p>
         <div class="acn">Parallax Industries Pty Ltd · ACN 695 665 635</div>
       </div>
-      <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="features.html#ai">AI Agents</a></li><li><a href="features.html#edge-mode">Edge Mode</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="features.html#avetta">Avetta integration</a></li></ul></div>
+      <div class="footer-col"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="features.html#ai">AI Agents</a></li><li><a href="features.html#edge-mode">Edge Mode</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="features.html#avetta">Avetta reporting</a></li></ul></div>
       <div class="footer-col"><h4>Documentation</h4><ul><li><a href="docs/index.html">Overview</a></li><li><a href="docs/getting-started.html">Getting started</a></li><li><a href="docs/portals.html">Three portals</a></li><li><a href="docs/ai-agents.html">AI agents</a></li></ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Parallax</a></li><li><a href="about.html#mission">Mission</a></li><li><a href="about.html#team">Team</a></li><li><a href="contact.html#demo">Book a demo</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div class="footer-col"><h4>Networks</h4><ul><li>ARTC · Aurizon · TfNSW</li><li>Sydney Metro · QR · V/Line</li><li>MTM · MTS · PTA</li><li>Adelaide Metro · Arc Infrastructure</li><li>BHP rail</li></ul></div>

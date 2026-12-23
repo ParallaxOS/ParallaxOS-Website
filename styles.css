@@ -1100,9 +1100,10 @@ pre.code, .code-block {
 /* -------- Docs layout -------- */
 .docs-layout {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 48px;
-  padding: 32px 0 80px;
+  padding-top: 32px;
+  padding-bottom: 80px;
   align-items: start;
 }
 .docs-side {
@@ -1166,7 +1167,8 @@ pre.code, .code-block {
   color: var(--text-secondary);
 }
 .callout.warn { border-color: var(--status-warning); background: rgba(245, 158, 11, 0.07); }
-.callout.brand { border-color: var(--brand); background: rgba(255, 107, 0, 0.07); }
+/* display, weight and spacing undo the header logo rule, which is also called .brand */
+.callout.brand { border-color: var(--brand); background: rgba(255, 107, 0, 0.07); display: block; font-weight: 400; letter-spacing: normal; }
 .callout.ai { border-color: var(--status-ai); background: rgba(139, 92, 246, 0.07); }
 .callout b { color: var(--text-primary); }
 
@@ -1188,7 +1190,7 @@ pre.code, .code-block {
 .next-prev a b { color: var(--text-primary); display: block; margin-top: 4px; font-size: 14px; }
 .next-prev a.next { text-align: right; }
 @media (max-width: 900px) {
-  .docs-layout { grid-template-columns: 1fr; gap: 24px; }
+  .docs-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .docs-side { position: static; max-height: none; }
 }
 
@@ -1202,6 +1204,7 @@ pre.code, .code-block {
   overflow: hidden;
   margin: 14px 0;
 }
+div.api-table { overflow-x: auto; }
 .api-table th, .api-table td {
   padding: 12px 16px;
   text-align: left;
@@ -1211,6 +1214,10 @@ pre.code, .code-block {
 .api-table th { color: var(--text-tertiary); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--bg-dark); }
 .api-table td:first-child { font-family: var(--font-mono); color: #FED7AA; font-size: 12px; }
 .api-table tr:last-child td { border-bottom: none; }
+@media (max-width: 640px) {
+  .api-table th, .api-table td { padding: 10px 8px; }
+  .api-table th { letter-spacing: 0.04em; }
+}
 .method {
   display: inline-block;
   font-family: var(--font-mono);

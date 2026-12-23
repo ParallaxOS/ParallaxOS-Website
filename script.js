@@ -188,7 +188,7 @@
             if (status) { status.style.color = 'var(--status-blocked)'; status.textContent = msg; }
             return;
           }
-          if (status) { status.style.color = 'var(--status-cleared)'; status.textContent = 'Thanks ' + data.name + ' — your request is in. We will reply within one business day with your tailored demo login.'; }
+          if (status) { status.style.color = 'var(--status-cleared)'; status.textContent = 'Thanks ' + data.name + ' — your request is in. We aim to reply within one business day with your tailored demo login.'; }
           form.reset();
         }).catch(function () {
           if (status) { status.style.color = 'var(--status-blocked)'; status.textContent = 'Network error — please email support@parallaxos.com.au and we will sort it out.'; }
