@@ -91,7 +91,7 @@
 
       <h2>Hosting &amp; data residency</h2>
       <p>The primary database, uploaded files and sign-in system are hosted in Australia (AWS Sydney, ap-southeast-2). This is a deliberate sovereignty choice: your rail compliance records are stored onshore.</p>
-      <p>Some data is handled overseas. A short list of subprocessors handles data for AI features, error monitoring, sign-in email, payments, push notifications, weather and the network edge. Documents you ask the AI features to read are sent to Anthropic in the United States. Supabase, our database provider, can have limited support access from the United States. Each subprocessor is listed under <a href="#subprocessors">Subprocessors</a> with its purpose and region.</p>
+      <p>Some data is handled overseas. A short list of subprocessors handles data for AI features, error monitoring, sign-in email, payments, push notifications and the network edge. Documents you ask the AI features to read are sent to Anthropic in the United States. Supabase, our database provider, can have limited support access from the United States. Each subprocessor is listed under <a href="#subprocessors">Subprocessors</a> with its purpose and region.</p>
 
       <h2>Authentication</h2>
       <ul>
@@ -139,7 +139,6 @@
           <tr><td>Google</td><td>Business email; web fonts</td><td>USA</td></tr>
           <tr><td>Firebase Cloud Messaging</td><td>Push notifications, if you turn them on. Some browsers use their own push service instead</td><td>Global edge</td></tr>
           <tr><td>Sentry</td><td>Error tracking, performance and masked session replay</td><td>Germany (EU)</td></tr>
-          <tr><td>Open-Meteo</td><td>Weather forecasts. Receives location coordinates only, with no name or account</td><td>Europe</td></tr>
           <tr><td>ElevenLabs, OpenAI</td><td>Optional voice narration, only if you switch it on. Receives narration scripts, not worker data</td><td>USA</td></tr>
           <tr><td>Integrations you connect</td><td>For example Xero. Receives the data you instruct us to send</td><td>Per provider</td></tr>
         </tbody>
