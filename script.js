@@ -210,8 +210,8 @@
 
   // ---- "Build your plan" estimator on pricing page ----
   // Prices live in the HTML (data-flat / data-per / data-min on each module
-  // checkbox) so the markup is the single source of truth. Base = $599 flat for
-  // the first 8 active workers, then +$45/worker. Priority Support is crew-tiered.
+  // checkbox) so the markup is the single source of truth. Base = $499 plus $15
+  // for each active worker. Priority Support is crew-tiered.
   var est = document.querySelector('[data-estimator]');
   if (est) {
     var estWorkers = est.querySelector('[data-est-workers]');
@@ -225,7 +225,7 @@
     function estimate() {
       var w = +estWorkers.value;
       estWorkersOut.textContent = w;
-      var base = w <= 8 ? 599 : 599 + (w - 8) * 45;
+      var base = 499 + 15 * w;
       var total = base;
       estMods.forEach(function (m) {
         if (!m.checked) return;
